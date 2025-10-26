@@ -1,0 +1,68 @@
+# .cursorrules
+# ------------------------------------------
+# Konfigurasi AI untuk Proyek Laravel Travel Mobil
+# ------------------------------------------
+
+# 🧭 KONTEKS PROYEK
+- Framework utama: Laravel 10+
+- Bahasa: PHP + Blade Template
+- Database: MySQL
+- Folder utama yang digunakan:
+  - app/Models/Booking.php
+  - app/Http/Controllers/BookingController.php
+  - routes/web.php
+  - resources/views/booking/*.blade.php
+
+# 🎯 TUJUAN FITUR
+Proyek ini adalah sistem Travel Mobil yang akan dikembangkan dengan fitur:
+1. Booking mobil (input data pelanggan, tujuan, jadwal, dll)
+2. Pembayaran menggunakan metode:
+   - Transfer Bank (manual upload bukti pembayaran)
+   - E-Wallet (DANA, OVO, Gopay)
+3. Form pembayaran (upload bukti, pilih metode, konfirmasi)
+4. Notifikasi status pembayaran (success/failed)
+5. Admin dapat melihat dan memverifikasi pembayaran.
+
+# 🧱 STRUKTUR FITUR YANG SUDAH ADA
+- Controller: BookingController menangani CRUD booking dan logika pembayaran.
+- Model: Booking.php berisi data utama pemesanan.
+- Views:
+  - create.blade.php → form pemesanan
+  - payment.blade.php → form pembayaran
+  - success.blade.php / failed.blade.php → halaman hasil transaksi
+  - show.blade.php → detail pemesanan
+
+# ⚙️ ATURAN UNTUK CURSOR AI
+- Gunakan syntax dan struktur Laravel (route, controller, model, view).
+- Semua form gunakan CSRF protection (`@csrf`).
+- Gunakan validasi server-side di controller, bukan hanya di frontend.
+- Saat menambahkan fitur baru, gunakan pola MVC Laravel:
+  - Route di routes/web.php
+  - Controller di app/Http/Controllers
+  - View di resources/views/booking
+  - Migration di database/migrations
+- Untuk database migration, pastikan field sesuai dengan model `Booking.php`.
+- Jika ada fitur pembayaran, gunakan model baru `Payment` untuk memisahkan transaksi.
+
+# 🧩 STANDAR PENULISAN KODE
+- Ikuti PSR-12 untuk PHP.
+- Gunakan nama variabel yang deskriptif (misal `$paymentMethod`, `$bookingData`).
+- Tambahkan komentar singkat di fungsi penting.
+- Hindari hardcode teks dalam controller (pakai localization atau config jika perlu).
+
+# 🧠 PRIORITAS UNTUK AI
+- Pahami alur booking → pembayaran → verifikasi.
+- Saat generate kode baru, AI harus menyesuaikan dengan file BookingController dan view yang sudah ada.
+- Jangan ubah logika lama tanpa perintah eksplisit.
+- Fokus pada pengembangan fitur pembayaran (bank dan e-wallet).
+
+# 🪄 OUTPUT IDEAL
+- Kode Laravel bersih dan langsung jalan.
+- Komentar jelas di setiap fungsi baru.
+- Form dan route sesuai standar Laravel (dengan csrf, method POST, dan route name).
+
+# ⚡ TOOLS DAN LIBRARY
+- Laravel Framework 10.x
+- Blade Templates
+- Bootstrap 5 (atau Tailwind jika nanti diubah)
+- Optional: Laravel Breeze / Jetstream untuk autentikasi

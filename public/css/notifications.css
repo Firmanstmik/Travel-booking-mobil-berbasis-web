@@ -1,0 +1,301 @@
+/* Enhanced Notification Styles - Separate CSS File */
+.notification-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.95) 100%) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    backdrop-filter: blur(25px) !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 24px !important;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.12),
+        0 8px 25px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+    margin-bottom: 20px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    transform: translateX(100%) !important;
+    opacity: 0 !important;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    max-width: 100% !important;
+}
+
+.notification-card.show {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+}
+
+.notification-card.hide {
+    transform: translateX(100%) !important;
+    opacity: 0 !important;
+    max-height: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+}
+
+.notification-card::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 4px !important;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb) !important;
+    z-index: 1 !important;
+}
+
+.notification-header {
+    padding: 24px 28px 20px !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+    position: relative !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.8) 100%) !important;
+}
+
+.notification-body {
+    padding: 20px 28px 24px !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(248, 250, 252, 0.6) 100%) !important;
+}
+
+.notification-icon {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 24px !important;
+    margin-right: 20px !important;
+    flex-shrink: 0 !important;
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.notification-icon::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+    border-radius: 20px !important;
+}
+
+.notification-icon.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+}
+
+.notification-icon.warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: white !important;
+}
+
+.notification-icon.success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: white !important;
+}
+
+.notification-title {
+    font-weight: 800 !important;
+    font-size: 18px !important;
+    color: #1f2937 !important;
+    margin-bottom: 8px !important;
+    line-height: 1.3 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+.notification-message {
+    font-size: 15px !important;
+    color: #4b5563 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 16px !important;
+    font-weight: 500 !important;
+}
+
+.notification-meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 16px !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+}
+
+.notification-time {
+    font-size: 13px !important;
+    color: #6b7280 !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, rgba(107, 114, 128, 0.1) 0%, rgba(107, 114, 128, 0.05) 100%) !important;
+    padding: 8px 16px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(107, 114, 128, 0.2) !important;
+    box-shadow: 0 2px 8px rgba(107, 114, 128, 0.1) !important;
+}
+
+.notification-count {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: white !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    padding: 8px 16px !important;
+    border-radius: 16px !important;
+    box-shadow: 
+        0 4px 15px rgba(239, 68, 68, 0.4),
+        0 2px 8px rgba(239, 68, 68, 0.2) !important;
+    min-width: 32px !important;
+    text-align: center !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.notification-action {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+    color: white !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    padding: 12px 24px !important;
+    border-radius: 16px !important;
+    text-decoration: none !important;
+    transition: all 0.4s ease !important;
+    display: inline-block !important;
+    box-shadow: 
+        0 6px 20px rgba(59, 130, 246, 0.4),
+        0 3px 10px rgba(59, 130, 246, 0.2) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.notification-action::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+    transition: left 0.5s ease !important;
+}
+
+.notification-action:hover {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+    color: white !important;
+    text-decoration: none !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 
+        0 10px 30px rgba(59, 130, 246, 0.5),
+        0 5px 15px rgba(59, 130, 246, 0.3) !important;
+}
+
+.notification-action:hover::before {
+    left: 100% !important;
+}
+
+.notification-close {
+    position: absolute !important;
+    top: 20px !important;
+    right: 20px !important;
+    width: 36px !important;
+    height: 36px !important;
+    border: none !important;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.04) 100%) !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    color: #6b7280 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.notification-close:hover {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.08) 100%) !important;
+    color: #dc2626 !important;
+    transform: scale(1.1) !important;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #notificationsContainer {
+        top: 15px !important;
+        right: 15px !important;
+        left: 15px !important;
+        max-width: none !important;
+    }
+    
+    .notification-card {
+        margin-bottom: 16px;
+        border-radius: 20px;
+    }
+    
+    .notification-header {
+        padding: 20px 24px 16px;
+    }
+    
+    .notification-body {
+        padding: 16px 24px 20px;
+    }
+    
+    .notification-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+        margin-right: 16px;
+        border-radius: 18px;
+    }
+    
+    .notification-title {
+        font-size: 17px;
+    }
+    
+    .notification-message {
+        font-size: 14px;
+    }
+    
+    .notification-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .notification-action {
+        width: 100%;
+        text-align: center;
+        padding: 14px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .notification-card {
+        border-radius: 16px;
+    }
+    
+    .notification-header {
+        padding: 18px 20px 14px;
+    }
+    
+    .notification-body {
+        padding: 14px 20px 18px;
+    }
+    
+    .notification-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+        margin-right: 14px;
+        border-radius: 16px;
+    }
+    
+    .notification-title {
+        font-size: 16px;
+    }
+    
+    .notification-message {
+        font-size: 13px;
+    }
+}
