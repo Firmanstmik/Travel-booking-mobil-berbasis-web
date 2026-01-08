@@ -21,29 +21,29 @@ class DemoAccountsSeeder extends Seeder
     public function run(): void
     {
         // Create Admin User (if not exists)
-        $admin = User::firstOrCreate(
+        $admin = User::updateOrCreate(
             ['email' => 'admin@travel.com'],
             [
                 'name' => 'Admin Travel',
-                'password' => Hash::make('admin123'),
+                'password' => 'admin123',
                 'role' => 'admin',
                 'email_verified_at' => now(),
             ]
         );
 
         // Create Driver User (if not exists)
-        $driverUser = User::firstOrCreate(
+        $driverUser = User::updateOrCreate(
             ['email' => 'driver@travel.com'],
             [
                 'name' => 'Driver John',
-                'password' => Hash::make('driver123'),
+                'password' => 'driver123',
                 'role' => 'driver',
                 'email_verified_at' => now(),
             ]
         );
 
         // Create Driver Profile (if not exists)
-        $driver = Driver::firstOrCreate(
+        $driver = Driver::updateOrCreate(
             ['email' => 'driver@travel.com'],
             [
                 'name' => 'John Driver',
@@ -57,6 +57,7 @@ class DemoAccountsSeeder extends Seeder
                 'languages' => ['Indonesian', 'English'],
                 'specialties' => ['City Tours', 'Airport Transfer'],
                 'is_active' => true,
+                'user_id' => $driverUser->id,
             ]
         );
 

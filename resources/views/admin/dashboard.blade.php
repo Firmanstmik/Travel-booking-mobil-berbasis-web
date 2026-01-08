@@ -1,8 +1,12 @@
 @extends('layouts.admin')
 
-@section('title', 'Dashboard Admin')
+@section('title', __('admin.admin_dashboard.page_title'))
 
 @section('content')
+@php
+    $currentMonthName = $chartData['current_month_name'] ?? __('admin.admin_dashboard.this_month');
+    $revenueMonthLabel = __('admin.admin_dashboard.revenue_month', ['month' => $currentMonthName]);
+@endphp
 <div class="container-fluid px-2 px-md-3">
     <!-- Header Section -->
     <div class="row mb-4">
@@ -13,15 +17,15 @@
                         <div class="mb-3 mb-lg-0">
                             <h1 class="h3 mb-2 fw-bold text-dark">
                                 <i class="fas fa-tachometer-alt text-primary me-3"></i>
-                                Dashboard Admin
+                                {{ __('admin.admin_dashboard.page_title') }}
                             </h1>
-                            <p class="text-muted mb-0 fs-6">Pusat Kontrol Sistem Travel Mobil</p>
+                            <p class="text-muted mb-0 fs-6">{{ __('admin.admin_dashboard.subtitle') }}</p>
         </div>
                         <div class="real-time-clock-container">
                             <div class="real-time-clock">
                                 <i class="fas fa-clock me-2"></i>
                                 <span id="currentTime"></span>
-                                <div class="small mt-1">Waktu Indonesia Tengah</div>
+                                <div class="small mt-1">{{ __('admin.admin_dashboard.timezone_label') }}</div>
     </div>
                         </div>
                         </div>
@@ -30,80 +34,6 @@
             </div>
         </div>
 
-    <!-- Statistics Cards -->
-    <div class="row mb-4">
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
-            <div class="card border-0 shadow-lg h-100 stats-card stats-card-total-cars">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-grow-1">
-                            <div class="small fw-bold text-white-50 text-uppercase mb-1">Total Kendaraan</div>
-                            <div class="h4 mb-0 fw-bold text-white">{{ $stats['totalCars'] ?? 0 }}</div>
-                        </div>
-                        <div class="flex-shrink-0">
-                            <div class="stats-icon stats-icon-total-cars">
-                                <i class="fas fa-truck"></i>
-                        </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
-            <div class="card border-0 shadow-lg h-100 stats-card stats-card-available-cars">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-grow-1">
-                            <div class="small fw-bold text-white-50 text-uppercase mb-1">Tersedia</div>
-                            <div class="h4 mb-0 fw-bold text-white">{{ $stats['availableCars'] ?? 0 }}</div>
-                        </div>
-                        <div class="flex-shrink-0">
-                            <div class="stats-icon stats-icon-available-cars">
-                                <i class="fas fa-car-alt"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
-            <div class="card border-0 shadow-lg h-100 stats-card stats-card-used-cars">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-grow-1">
-                            <div class="small fw-bold text-white-50 text-uppercase mb-1">Digunakan</div>
-                            <div class="h4 mb-0 fw-bold text-white">{{ $stats['usedCars'] ?? 0 }}</div>
-                        </div>
-                        <div class="flex-shrink-0">
-                            <div class="stats-icon stats-icon-used-cars">
-                                <i class="fas fa-road"></i>
-                        </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
-            <div class="card border-0 shadow-lg h-100 stats-card stats-card-total-drivers">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-center">
-                        <div class="flex-grow-1">
-                            <div class="small fw-bold text-white-50 text-uppercase mb-1">Total Driver</div>
-                            <div class="h4 mb-0 fw-bold text-white">{{ $stats['totalDrivers'] ?? 0 }}</div>
-                        </div>
-                        <div class="flex-shrink-0">
-                            <div class="stats-icon stats-icon-total-drivers">
-                                <i class="fas fa-user-tie"></i>
-                        </div>
-                    </div>
-                </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     <!-- Additional Statistics -->
     <div class="row mb-4">
@@ -112,7 +42,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <div class="small fw-bold text-white-50 text-uppercase mb-1">Booking Hari Ini</div>
+                            <div class="small fw-bold text-white-50 text-uppercase mb-1">{{ __('admin.admin_dashboard.bookings_today') }}</div>
                             <div class="h4 mb-0 fw-bold text-white">{{ $stats['todayBookings'] ?? 0 }}</div>
                 </div>
                         <div class="flex-shrink-0">
@@ -130,7 +60,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <div class="small fw-bold text-white-50 text-uppercase mb-1">Pendapatan Hari Ini</div>
+                            <div class="small fw-bold text-white-50 text-uppercase mb-1">{{ __('admin.admin_dashboard.revenue_today') }}</div>
                             <div class="h4 mb-0 fw-bold text-white">Rp {{ number_format($stats['todayRevenue'] ?? 0, 0, ',', '.') }}</div>
                 </div>
                         <div class="flex-shrink-0">
@@ -148,7 +78,7 @@
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <div class="small fw-bold text-white-50 text-uppercase mb-1">Pendapatan {{ $chartData['current_month_name'] ?? 'Bulan Ini' }}</div>
+                            <div class="small fw-bold text-white-50 text-uppercase mb-1">{{ $revenueMonthLabel }}</div>
                             <div class="h4 mb-0 fw-bold text-white">Rp {{ number_format($chartData['current_month_revenue'] ?? 0, 0, ',', '.') }}</div>
                 </div>
                         <div class="flex-shrink-0">
@@ -169,7 +99,7 @@
             <div class="card border-0 shadow-sm h-100 chart-container animate-slide-in-left">
                 <div class="card-header border-0 py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                     <h5 class="mb-0 fw-bold text-white">
-                        <i class="fas fa-chart-line me-3 text-warning"></i>Pendapatan {{ $chartData['current_month_name'] ?? 'Bulan Ini' }}
+                        <i class="fas fa-chart-line me-3 text-warning"></i>{{ __('admin.admin_dashboard.revenue_chart_title', ['month' => $currentMonthName]) }}
                     </h5>
                 </div>
                 <div class="card-body p-4">
@@ -185,7 +115,7 @@
             <div class="card border-0 shadow-sm h-100 chart-container animate-slide-in-right">
                 <div class="card-header border-0 py-4" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                     <h5 class="mb-0 fw-bold text-white">
-                        <i class="fas fa-chart-pie me-3 text-warning"></i>Status Booking
+                        <i class="fas fa-chart-pie me-3 text-warning"></i>{{ __('admin.admin_dashboard.booking_status_today') }}
                     </h5>
                 </div>
                 <div class="card-body p-4">
@@ -365,15 +295,19 @@
 
 /* Professional Stats Cards */
 .stats-card {
+    position: relative;
     border-radius: 16px;
     overflow: hidden;
     transition: all 0.3s ease;
-        position: relative;
+    background: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05) !important;
 }
 
 .stats-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important;
 }
 
 .stats-card::before {
@@ -383,147 +317,100 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    background: linear-gradient(90deg, rgba(79, 70, 229, 0.35), rgba(14, 165, 233, 0.35));
 }
 
-/* Total Cars Card - Professional Dark Blue */
-.stats-card-total-cars {
-    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+.stats-card .small,
+.stats-card .stats-card-label {
+    color: var(--text-secondary) !important;
 }
 
-.stats-icon-total-cars {
+.stats-card .h4,
+.stats-card .stats-card-value {
+    color: var(--text-primary) !important;
+}
+
+.stats-card .stats-icon {
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
     font-size: 24px;
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
-/* Available Cars Card - Professional Green */
-.stats-card-available-cars {
-    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-}
-
-.stats-icon-available-cars {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 24px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Used Cars Card - Professional Orange */
-.stats-card-used-cars {
-    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
-}
-
-.stats-icon-used-cars {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 24px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Total Drivers Card - Professional Indigo */
-.stats-card-total-drivers {
-    background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
-}
-
-.stats-icon-total-drivers {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 24px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-/* Booking Today Card - Professional Purple */
 .stats-card-booking {
-    background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(139, 92, 246, 0.05)) !important;
+    border-color: rgba(124, 58, 237, 0.25) !important;
 }
 
 .stats-icon-booking {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 24px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(124, 58, 237, 0.15);
+    color: #6d28d9;
 }
 
-/* Daily Revenue Card - Professional Teal */
 .stats-card-daily-revenue {
-    background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+    background: linear-gradient(135deg, rgba(13, 148, 136, 0.18), rgba(20, 184, 166, 0.05)) !important;
+    border-color: rgba(13, 148, 136, 0.25) !important;
 }
 
 .stats-icon-daily-revenue {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 24px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(13, 148, 136, 0.18);
+    color: #0f766e;
 }
 
-/* Monthly Revenue Card - Professional Red */
 .stats-card-monthly-revenue {
-    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.18), rgba(239, 68, 68, 0.05)) !important;
+    border-color: rgba(220, 38, 38, 0.25) !important;
 }
 
 .stats-icon-monthly-revenue {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 24px;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(220, 38, 38, 0.18);
+    color: #b91c1c;
+}
+
+.stats-card-total-cars {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.18), rgba(30, 64, 175, 0.05)) !important;
+    border-color: rgba(30, 58, 138, 0.25) !important;
+}
+
+.stats-icon-total-cars {
+    background: rgba(30, 58, 138, 0.18);
+    color: #1d4ed8;
+}
+
+.stats-card-available-cars {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.18), rgba(16, 185, 129, 0.05)) !important;
+    border-color: rgba(5, 150, 105, 0.25) !important;
+}
+
+.stats-icon-available-cars {
+    background: rgba(5, 150, 105, 0.18);
+    color: #047857;
+}
+
+.stats-card-used-cars {
+    background: linear-gradient(135deg, rgba(234, 88, 12, 0.18), rgba(249, 115, 22, 0.05)) !important;
+    border-color: rgba(234, 88, 12, 0.25) !important;
+}
+
+.stats-icon-used-cars {
+    background: rgba(234, 88, 12, 0.18);
+    color: #c2410c;
+}
+
+.stats-card-total-drivers {
+    background: linear-gradient(135deg, rgba(67, 56, 202, 0.18), rgba(99, 102, 241, 0.05)) !important;
+    border-color: rgba(67, 56, 202, 0.25) !important;
+}
+
+.stats-icon-total-drivers {
+    background: rgba(67, 56, 202, 0.18);
+    color: #4338ca;
 }
 
 
@@ -796,9 +683,12 @@
 </style>
 
 <script>
+const dashboardLocale = '{{ app()->getLocale() === 'id' ? 'id-ID' : 'en-US' }}';
+
 // Real-time Clock
 function updateClock() {
     const now = new Date();
+    const locale = dashboardLocale;
     const options = {
         weekday: 'long',
         year: 'numeric',
@@ -810,7 +700,7 @@ function updateClock() {
         timeZone: 'Asia/Makassar'
     };
     
-    const timeString = now.toLocaleDateString('id-ID', options);
+    const timeString = now.toLocaleDateString(locale, options);
     const timeElement = document.getElementById('currentTime');
     if (timeElement) {
         timeElement.textContent = timeString;
@@ -920,13 +810,24 @@ function initializeCharts() {
 
     // Revenue Chart
     const revenueCtx = document.getElementById('revenueChart');
+    const revenueTooltipTemplate = `{{ __('admin.admin_dashboard.revenue_tooltip', ['value' => ':value']) }}`;
+    const currencyLocale = dashboardLocale;
+    const bookingStatusLabels = [
+        "{{ __('admin.admin_dashboard.booking_status_labels.pending') }}",
+        "{{ __('admin.admin_dashboard.booking_status_labels.in_progress') }}",
+        "{{ __('admin.admin_dashboard.booking_status_labels.completed') }}"
+    ];
+    const legendTemplate = `{{ __('admin.admin_dashboard.legend_template') }}`;
+    const tooltipTemplate = `{{ __('admin.admin_dashboard.tooltip_template') }}`;
+    const bookingsUnit = '{{ __('admin.admin_dashboard.bookings_unit') }}';
+
     if (revenueCtx) {
         new Chart(revenueCtx, {
         type: 'bar',
         data: {
                 labels: @json(collect($chartData['revenue'] ?? [])->pluck('date')->toArray()),
             datasets: [{
-                    label: 'Pendapatan Harian ({{ $chartData["current_month_name"] ?? "Bulan Ini" }})',
+                    label: @json(__('admin.admin_dashboard.revenue_chart_label', ['month' => $currentMonthName])),
                     data: @json(collect($chartData['revenue'] ?? [])->pluck('revenue')->toArray()),
                     backgroundColor: colors.primary + '80',
                     borderColor: colors.primary,
@@ -977,7 +878,7 @@ function initializeCharts() {
                         displayColors: false,
                         callbacks: {
                             label: function(context) {
-                                return 'Pendapatan: Rp ' + context.parsed.y.toLocaleString('id-ID');
+                                return revenueTooltipTemplate.replace(':value', context.parsed.y.toLocaleString(currencyLocale));
                             }
                         }
                 }
@@ -987,7 +888,7 @@ function initializeCharts() {
                         beginAtZero: true,
                         ticks: {
                             callback: function(value) {
-                                return 'Rp ' + value.toLocaleString('id-ID');
+                                return 'Rp ' + value.toLocaleString(currencyLocale);
                             }
                         },
                         grid: {
@@ -1019,7 +920,7 @@ function initializeCharts() {
         new Chart(statusCtx, {
         type: 'doughnut',
         data: {
-                labels: ['Pending', 'Berlangsung', 'Selesai'],
+                labels: bookingStatusLabels,
             datasets: [{
                     data: [
                         {{ $chartData['booking_status']['pending'] ?? 0 }}, 
@@ -1077,8 +978,14 @@ function initializeCharts() {
                                         const total = dataset.data.reduce((a, b) => a + b, 0);
                                         const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
                                         
-                                        return {
-                                            text: `${label}: ${value} (${percentage}%)`,
+                            const legendText = legendTemplate
+                                .replace(':status', label)
+                                .replace(':count', value)
+                                .replace(':percentage', percentage)
+                                .replace(':unit', bookingsUnit);
+
+                            return {
+                                text: legendText,
                                             fillStyle: dataset.backgroundColor[i],
                                             strokeStyle: dataset.borderColor,
                                             lineWidth: dataset.borderWidth,
@@ -1111,7 +1018,11 @@ function initializeCharts() {
                             label: function(context) {
                                 const total = context.dataset.data.reduce((a, b) => a + b, 0);
                                 const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                                return `${context.label}: ${context.parsed} booking (${percentage}%)`;
+                                return tooltipTemplate
+                                    .replace(':status', context.label)
+                                    .replace(':count', context.parsed)
+                                    .replace(':percentage', percentage)
+                                    .replace(':unit', bookingsUnit);
                             }
                         }
                     }
@@ -1131,6 +1042,7 @@ function initializeCharts() {
 // Real-time clock function
 function updateClock() {
     const now = new Date();
+    const localeSetting = dashboardLocale;
     const options = {
         timeZone: 'Asia/Makassar', // WITA (Waktu Indonesia Tengah)
         weekday: 'long',
@@ -1143,7 +1055,7 @@ function updateClock() {
         hour12: false
     };
     
-    const timeString = now.toLocaleString('id-ID', options);
+    const timeString = now.toLocaleString(localeSetting, options);
     const timeElement = document.getElementById('currentTime');
     
     if (timeElement) {

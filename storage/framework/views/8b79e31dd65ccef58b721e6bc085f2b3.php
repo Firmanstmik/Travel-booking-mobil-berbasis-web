@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="<?php echo e(str_replace('_', '-', app()->getLocale())); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sewa Mobil + Supir Profesional | Atlas Transport</title>
+    <title><?php echo e(__('rental.page_title')); ?></title>
     
     <!-- Preload critical fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -502,22 +502,47 @@
             background: var(--gradient-whatsapp);
             color: var(--white);
             text-decoration: none;
-            padding: var(--space-md) var(--space-lg);
+            padding: var(--space-sm) var(--space-md);
             border-radius: var(--radius-full);
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: var(--space-sm);
+            gap: var(--space-xs);
             transition: all var(--transition-base);
-            font-size: 0.875rem;
+            font-size: 0.75rem;
             border: none;
             cursor: pointer;
+            justify-content: center;
         }
         
         .booking-btn:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
             background: linear-gradient(135deg, #20BA5A 0%, #0F7268 100%);
+            color: var(--white);
+        }
+        
+        .rate-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: var(--white);
+            text-decoration: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: all var(--transition-base);
+            font-size: 0.75rem;
+            border: none;
+            cursor: pointer;
+            justify-content: center;
+        }
+        
+        .rate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
             color: var(--white);
         }
         
@@ -831,29 +856,95 @@
     </style>
 </head>
 <body>
+    <?php
+        $rentalTranslations = [
+            'search_placeholder' => __('rental.search_placeholder'),
+            'filters' => [
+                'all' => __('rental.filters.all'),
+                'van' => __('rental.filters.van'),
+                'suv' => __('rental.filters.suv'),
+                'mpv' => __('rental.filters.mpv'),
+                'bus' => __('rental.filters.bus'),
+            ],
+            'loading' => __('rental.loading'),
+            'pagination' => [
+                'previous' => __('rental.pagination.previous'),
+                'next' => __('rental.pagination.next'),
+                'info' => __('rental.pagination.info'),
+            ],
+            'status' => [
+                'available' => __('rental.status.available'),
+                'unavailable' => __('rental.status.unavailable'),
+            ],
+            'messages' => [
+                'no_results_title' => __('rental.no_results.title'),
+                'no_results_description' => __('rental.no_results.description'),
+                'load_error_title' => __('rental.load_error.title'),
+                'load_error_description' => __('rental.load_error.description'),
+            ],
+            'rating' => [
+                'no_rating' => __('rental.rating.no_rating'),
+                'reviews' => __('rental.rating.reviews'),
+                'seats' => __('rental.rating.seats'),
+                'price_label' => __('rental.rating.price_label'),
+                'price_suffix' => __('rental.rating.price_suffix'),
+                'units_available' => __('rental.rating.units_available'),
+                'units_unavailable' => __('rental.rating.units_unavailable'),
+                'book_now' => __('rental.rating.book_now'),
+                'rate_car' => __('rental.rating.rate_car'),
+                'not_available' => __('rental.rating.not_available'),
+                'modal_title' => __('rental.rating.modal_title'),
+                'modal_subtitle' => __('rental.rating.modal_subtitle'),
+                'modal_placeholder' => __('rental.rating.modal_placeholder'),
+                'modal_cancel' => __('rental.rating.modal_cancel'),
+                'modal_submit' => __('rental.rating.modal_submit'),
+                'modal_select_prompt' => __('rental.rating.modal_select_prompt'),
+                'modal_levels' => __('rental.rating.modal_levels'),
+                'modal_required' => __('rental.rating.modal_required'),
+                'sending' => __('rental.rating.sending'),
+                'modal_success_title' => __('rental.rating.modal_success_title'),
+                'modal_success_message' => __('rental.rating.modal_success_message'),
+                'modal_success_close' => __('rental.rating.modal_success_close'),
+                'modal_submit_error' => __('rental.rating.modal_submit_error'),
+                'modal_save_error' => __('rental.rating.modal_save_error'),
+                'default_username' => __('rental.rating.default_username'),
+            ],
+            'whatsapp' => [
+                'template' => __('rental.whatsapp.template'),
+                'error' => __('rental.whatsapp.error'),
+            ],
+            'booking' => [
+                'open_error' => __('rental.booking.open_error'),
+            ],
+            'rating_alert' => [
+                'submit_error' => __('rental.rating_alert.submit_error'),
+                'save_error' => __('rental.rating_alert.save_error'),
+            ],
+        ];
+    ?>
     <!-- Enhanced Hero Section -->
     <section class="hero">
         <div class="container">
             <div class="hero-contentrental">
                 <div class="hero-badge">
                     <i class="fas fa-car"></i>
-                    <span>Sewa Mobil Terpercaya</span>
+                    <span><?php echo e(__('rental.hero.badge')); ?></span>
                 </div>
                 
                 <h1 class="hero-title">
-                    Sewa Mobil dengan<br>
-                    <span class="text-gradient">Supir Profesional</span>
+                    <?php echo e(__('rental.hero.title_line')); ?><br>
+                    <span class="text-gradient"><?php echo e(__('rental.hero.title_highlight')); ?></span>
                 </h1>
                 
                 <p class="hero-subtitle">
-                    Nikmati perjalanan yang nyaman dan aman dengan armada berkualitas tinggi dan supir berpengalaman. 
-                    Booking mudah, pelayanan terbaik, harga terjangkau.
+                    <?php echo e(__('rental.hero.subtitle')); ?>
+
                 </p>
 
                 <div class="hero-cta">
                     <a href="#cars" class="hero-btn">
                         <i class="fas fa-search"></i>
-                        <span>Lihat Armada</span>
+                        <span><?php echo e(__('rental.hero.cta')); ?></span>
                     </a>
                 </div>
 
@@ -867,25 +958,29 @@
             <div class="nav-container">
                 <div class="search-container">
                     <i class="fas fa-search search-icon"></i>
-                    <input type="text" class="search-input" placeholder="Cari mobil impian Anda..." id="searchInput">
+                    <input type="text" class="search-input" placeholder="<?php echo e(__('rental.search_placeholder')); ?>" id="searchInput">
                 </div>
                 
                 <div class="filter-tabs">
                     <a href="#" class="filter-tab active" data-filter="all">
                         <i class="fas fa-car"></i>
-                        <span>Semua</span>
+                        <span><?php echo e(__('rental.filters.all')); ?></span>
                     </a>
                     <a href="#" class="filter-tab" data-filter="VAN">
-                        <i class="fas fa-bus"></i>
-                        <span>VAN</span>
+                        <i class="fas fa-shuttle-van"></i>
+                        <span><?php echo e(__('rental.filters.van')); ?></span>
                     </a>
                     <a href="#" class="filter-tab" data-filter="SUV">
                         <i class="fas fa-truck"></i>
-                        <span>SUV</span>
+                        <span><?php echo e(__('rental.filters.suv')); ?></span>
                     </a>
                     <a href="#" class="filter-tab" data-filter="MPV">
                         <i class="fas fa-car-side"></i>
-                        <span>MPV</span>
+                        <span><?php echo e(__('rental.filters.mpv')); ?></span>
+                    </a>
+                    <a href="#" class="filter-tab" data-filter="BUS">
+                        <i class="fas fa-bus"></i>
+                        <span><?php echo e(__('rental.filters.bus')); ?></span>
                     </a>
                 </div>
             </div>
@@ -897,7 +992,7 @@
         <div class="container">
             <div class="loading">
                 <div class="spinner"></div>
-                <p>Memuat armada terbaik...</p>
+                <p><?php echo e(__('rental.loading')); ?></p>
             </div>
 
             <div class="cars-grid" id="carsGrid">
@@ -908,7 +1003,7 @@
             <div class="pagination-container" id="paginationContainer" style="display: none;">
                 <button class="pagination-btn" id="prevBtn" onclick="carRental.previousPage()">
                     <i class="fas fa-chevron-left"></i>
-                    <span>Previous</span>
+                    <span><?php echo e(__('rental.pagination.previous')); ?></span>
                 </button>
                 
                 <div class="pagination-numbers" id="paginationNumbers">
@@ -916,7 +1011,7 @@
                 </div>
                 
                 <button class="pagination-btn" id="nextBtn" onclick="carRental.nextPage()">
-                    <span>Next</span>
+                    <span><?php echo e(__('rental.pagination.next')); ?></span>
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
@@ -932,128 +1027,24 @@
         const CONFIG = {
             whatsappNumber: "6287865312090",
             businessName: "Atlas Transport",
-            assetPath: "/front/assets/media/cars/",
+            apiUrl: "/api/cars",
             itemsPerPage: 4 // Show 4 cars per page
         };
 
-        // Sample car data
-        const cars = [
-            {
-                id: 1,
-                brand: "Toyota",
-                model: "Fortuner",
-                type: "SUV",
-                status: "Tersedia",
-                rating: 4.7,
-                seats: 7,
-                units: 2,
-                slug: "toyota-fortuner",
-                image: "fortuner.png"
-            },
-            {
-                id: 2,
-                brand: "Toyota",
-                model: "Avanza Hitam",
-                type: "MPV",
-                status: "Tersedia",
-                rating: 4.6,
-                seats: 7,
-                units: 3,
-                slug: "toyota-avanza",
-                image: "Avanza Hitam.png"
-            },
-            {
-                id: 3,
-                brand: "Toyota",
-                model: "Avanza Putih",
-                type: "MPV",
-                status: "Tersedia",
-                rating: 4.6,
-                seats: 7,
-                units: 2,
-                slug: "toyota-avanza",
-                image: "Avanza Putih.png"
-            },
-            {
-                id: 4,
-                brand: "Toyota",
-                model: "Avanza Silver",
-                type: "MPV",
-                status: "Tersedia",
-                rating: 4.6,
-                seats: 7,
-                units: 4,
-                slug: "toyota-avanza",
-                image: "Avanza Silver.png"
-            },
-            {
-                id: 5,
-                brand: "Toyota",
-                model: "Avanza Abu",
-                type: "MPV",
-                status: "Tersedia",
-                rating: 4.6,
-                seats: 7,
-                units: 1,
-                slug: "toyota-avanza",
-                image: "Avanza Abu.png"
-            },
-            {
-                id: 6,
-                brand: "Toyota",
-                model: "Innova Reborn Hitam",
-                type: "MPV",
-                status: "Tersedia",
-                rating: 4.7,
-                seats: 7,
-                units: 3,
-                slug: "toyota-innova-reborn-hitam",
-                image: "InnovaRebornHitam.png"
-            },
-            {
-                id: 7,
-                brand: "Toyota",
-                model: "Hiace Putih",
-                type: "VAN",
-                status: "Tersedia",
-                rating: 4.8,
-                seats: 15,
-                units: 2,
-                slug: "toyota-hiace",
-                image: "Hiace Putih.png"
-            },
-            {
-                id: 8,
-                brand: "Hino",
-                model: "Microbus Silver",
-                type: "VAN",
-                status: "Tersedia",
-                rating: 4.6,
-                seats: 25,
-                units: 1,
-                slug: "hino-microbus",
-                image: "HinoMicrobush.png"
-            }
-        ];
+        const TRANSLATIONS = <?php echo json_encode($rentalTranslations, JSON_UNESCAPED_UNICODE, 512) ?>;
+
+        // Cars data loaded from API
+        let cars = [];
 
         // WhatsApp booking function
         function bookViaWhatsApp(brand, model) {
             try {
-                const message = `Halo ${CONFIG.businessName}!
+                const messageTemplate = TRANSLATIONS.whatsapp.template
+                    .replace(':business', CONFIG.businessName)
+                    .replace(':brand', brand)
+                    .replace(':model', model);
 
-Saya tertarik untuk menyewa mobil:
-🚗 *${brand} ${model}*
-
-Bisakah saya mendapatkan informasi lebih lanjut mengenai:
-• Ketersediaan mobil
-• Tarif sewa harian
-• Syarat dan ketentuan
-• Jadwal booking
-• Paket wisata yang tersedia
-
-Terima kasih!`;
-
-                const whatsappUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+                const whatsappUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(messageTemplate)}`;
                 
                 const newWindow = window.open(whatsappUrl, '_blank');
                 if (!newWindow) {
@@ -1062,35 +1053,20 @@ Terima kasih!`;
                 
             } catch (error) {
                 console.error('Error opening WhatsApp:', error);
-                alert('Gagal membuka WhatsApp. Silakan coba lagi.');
+                alert(TRANSLATIONS.whatsapp.error);
             }
         }
 
         // Bank booking function
         function bookViaBank(carId, brand, model) {
             try {
-                // Create a temporary booking for bank payment
-                const bookingData = {
-                    car_id: carId,
-                    brand: brand,
-                    model: model,
-                    customer_name: 'Temporary Booking',
-                    customer_email: 'temp@example.com',
-                    customer_phone: '0000000000',
-                    departure_city: 'Lombok',
-                    destination_city: 'Lombok',
-                    departure_date: new Date().toISOString().split('T')[0],
-                    price: 500000, // Default price
-                    notes: `Booking via Bank untuk ${brand} ${model}`
-                };
-
-                // Redirect to bank payment form
-                const paymentUrl = `/travel/payment/bank/temp?car_id=${carId}&brand=${encodeURIComponent(brand)}&model=${encodeURIComponent(model)}`;
-                window.location.href = paymentUrl;
+                // Redirect to booking page
+                const bookingUrl = `/rental/booking?car_id=${carId}&brand=${encodeURIComponent(brand)}&model=${encodeURIComponent(model)}`;
+                window.location.href = bookingUrl;
                 
             } catch (error) {
                 console.error('Error opening bank booking:', error);
-                alert('Gagal membuka halaman pembayaran. Silakan coba lagi.');
+                alert(TRANSLATIONS.booking.open_error);
             }
         }
 
@@ -1099,15 +1075,69 @@ Terima kasih!`;
             constructor() {
                 this.currentPage = 1;
                 this.itemsPerPage = CONFIG.itemsPerPage;
-                this.filteredCars = [...cars];
+                this.filteredCars = [];
                 this.currentFilter = 'all';
                 this.currentSearchTerm = '';
                 
                 this.initializeElements();
                 this.bindEvents();
-                this.setupAnimations();
-                this.renderCars();
-                this.updatePagination();
+                this.loadCars();
+            }
+            
+            async loadCars() {
+                this.showLoading();
+                try {
+                    const response = await fetch(CONFIG.apiUrl);
+                    const result = await response.json();
+                    
+                        if (result.data) {
+                        // Map API data to our car structure
+                        cars = result.data.map(car => {
+                            // Get image URL - try image_url first, then build from image path
+                            let imageUrl = car.image_url;
+                            if (!imageUrl && car.image) {
+                                imageUrl = '/storage/' + car.image;
+                            }
+                            if (!imageUrl) {
+                                imageUrl = '/images/car-placeholder.png';
+                            }
+                            
+                            return {
+                                id: car.id,
+                                brand: car.brand,
+                                model: car.model,
+                                type: (car.type || '').toUpperCase(),
+                                is_available: Boolean(car.is_available),
+                                rating: car.rating || 0, // Get from reviews
+                                review_count: car.review_count || 0,
+                                seats: car.seats,
+                                units: car.available_units,
+                                slug: car.slug,
+                                image_url: imageUrl,
+                                image: car.image, // Store original image path
+                                available_units: car.available_units,
+                                price_per_day: car.price_per_day,
+                                price_per_week: car.price_per_week,
+                                price_per_month: car.price_per_month
+                            };
+                        });
+                        
+                        this.filteredCars = [...cars];
+                        this.setupAnimations();
+                        this.renderCars();
+                        this.updatePagination();
+                    }
+                } catch (error) {
+                    console.error('Error loading cars:', error);
+                    this.grid.innerHTML = `
+                        <div class="no-results">
+                            <h3>${TRANSLATIONS.messages.load_error_title}</h3>
+                            <p>${TRANSLATIONS.messages.load_error_description}</p>
+                        </div>
+                    `;
+                } finally {
+                    this.hideLoading();
+                }
             }
 
             initializeElements() {
@@ -1207,76 +1237,94 @@ Terima kasih!`;
                 if (this.filteredCars.length === 0) {
                     this.grid.innerHTML = `
                         <div class="no-results">
-                            <h3>Tidak ada mobil yang ditemukan</h3>
-                            <p>Coba ubah filter atau kata kunci pencarian Anda</p>
+                            <h3>${TRANSLATIONS.messages.no_results_title}</h3>
+                            <p>${TRANSLATIONS.messages.no_results_description}</p>
                         </div>
                     `;
                     this.paginationContainer.style.display = 'none';
                     return;
                 }
                 
-                this.grid.innerHTML = carsToRender.map((car, index) => `
-                    <div class="car-card fade-in" data-type="${car.type}" style="animation-delay: ${index * 0.1}s">
-                        <div class="car-image">
-                            <img src="${CONFIG.assetPath}${car.image}" 
-                                 alt="${car.brand} ${car.model}"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                                 loading="lazy">
-                            <div class="car-image-placeholder" style="display: none;">
-                                <i class="fas fa-car"></i>
-                            </div>
-                            <div class="status-badge">${car.status}</div>
-                        </div>
-                        <div class="car-content">
-                            <h3 class="car-title">${car.brand} ${car.model}</h3>
-                            
-                            <div class="car-features">
-                                <div class="feature">
-                                    <i class="fas fa-star feature-icon"></i>
-                                    <span>${car.rating}</span>
+                this.grid.innerHTML = carsToRender.map((car, index) => {
+                    const statusLabel = car.is_available ? TRANSLATIONS.status.available : TRANSLATIONS.status.unavailable;
+                    const ratingLabel = car.rating > 0 ? car.rating : TRANSLATIONS.rating.no_rating;
+                    const reviewLabel = car.review_count > 0
+                        ? TRANSLATIONS.rating.reviews.replace(':count', car.review_count)
+                        : '';
+                    const seatsLabel = TRANSLATIONS.rating.seats.replace(':count', car.seats);
+                    const priceValue = (car.price_per_day / 1000).toFixed(0);
+                    const priceSuffix = TRANSLATIONS.rating.price_suffix;
+                    const unitsLabel = car.units > 0
+                        ? TRANSLATIONS.rating.units_available.replace(':count', car.units)
+                        : TRANSLATIONS.rating.units_unavailable;
+                    const bookingButtons = car.is_available && car.units > 0 ? `
+                        <button type="button" 
+                            class="booking-btn" 
+                            onclick="window.location.href='/rental/booking?car_id=${car.id}'">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>${TRANSLATIONS.rating.book_now}</span>
+                        </button>
+                        <button type="button" 
+                            class="rate-btn" 
+                            onclick="openRatingModal('${car.brand}', '${car.model}', ${car.id})">
+                            <i class="fas fa-star"></i>
+                            <span>${TRANSLATIONS.rating.rate_car}</span>
+                        </button>
+                    ` : `
+                        <button type="button" 
+                            class="booking-btn disabled" 
+                            disabled>
+                            <i class="fas fa-times"></i>
+                            <span>${TRANSLATIONS.rating.not_available}</span>
+                        </button>
+                    `;
+
+                    return `
+                        <div class="car-card fade-in" data-type="${car.type}" style="animation-delay: ${index * 0.1}s">
+                            <div class="car-image">
+                                <img src="${car.image_url}" 
+                                     alt="${car.brand} ${car.model}"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                     loading="lazy">
+                                <div class="car-image-placeholder" style="display: none;">
+                                    <i class="fas fa-car"></i>
                                 </div>
-                                <div class="feature">
-                                    <i class="fas fa-users feature-icon"></i>
-                                    <span>${car.seats} Kursi</span>
-                                </div>
+                                <div class="status-badge">${statusLabel}</div>
                             </div>
-                            
-                            <div class="car-footer">
-                                <div class="price-info">
-                                    <div class="price-label">Status</div>
-                                    <div class="price-value ${car.is_available ? 'text-success' : 'text-danger'}">
-                                        <i class="fas fa-${car.is_available ? 'check-circle' : 'times-circle'}"></i>
-                                        ${car.is_available ? 'Tersedia' : 'Tidak Tersedia'}
+                            <div class="car-content">
+                                <h3 class="car-title">${car.brand} ${car.model}</h3>
+                                
+                                <div class="car-features">
+                                    <div class="feature">
+                                        <i class="fas fa-star feature-icon"></i>
+                                        <span>${ratingLabel}</span>
+                                        ${car.review_count > 0 ? `<span style="font-size: 0.75rem; color: var(--gray-500); margin-left: 0.25rem;">${reviewLabel}</span>` : ''}
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-users feature-icon"></i>
+                                        <span>${seatsLabel}</span>
                                     </div>
                                 </div>
                                 
-                                <div class="booking-actions">
-                                    ${car.is_available ? `
-                                    <button type="button" 
-                                        class="booking-btn" 
-                                        onclick="bookViaWhatsApp('${car.brand}', '${car.model}')">
-                                        <i class="fab fa-whatsapp"></i>
-                                        <span>Booking Sekarang</span>
-                                    </button>
-                                    <button type="button" 
-                                        class="bank-booking-btn" 
-                                        onclick="bookViaBank(${car.id}, '${car.brand}', '${car.model}')">
-                                        <i class="fas fa-university"></i>
-                                        <span>💳 Booking via Bank</span>
-                                    </button>
-                                    ` : `
-                                    <button type="button" 
-                                        class="booking-btn disabled" 
-                                        disabled>
-                                        <i class="fas fa-times"></i>
-                                        <span>Tidak Tersedia</span>
-                                    </button>
-                                    `}
+                                <div class="car-footer">
+                                    <div class="price-info">
+                                        <div class="price-label">${TRANSLATIONS.rating.price_label}</div>
+                                        <div class="price-value">
+                                            Rp ${priceValue}${priceSuffix}
+                                        </div>
+                                        <div style="font-size: 0.7rem; color: var(--gray-500); margin-top: 0.25rem;">
+                                            ${unitsLabel}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="booking-actions">
+                                        ${bookingButtons}
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
 
                 this.paginationContainer.style.display = this.getTotalPages() > 1 ? 'flex' : 'none';
 
@@ -1305,7 +1353,10 @@ Terima kasih!`;
                 // Update pagination info
                 const startItem = (this.currentPage - 1) * this.itemsPerPage + 1;
                 const endItem = Math.min(this.currentPage * this.itemsPerPage, this.filteredCars.length);
-                this.paginationInfo.textContent = `Menampilkan ${startItem}-${endItem} dari ${this.filteredCars.length} mobil`;
+                this.paginationInfo.textContent = TRANSLATIONS.pagination.info
+                    .replace(':start', startItem)
+                    .replace(':end', endItem)
+                    .replace(':total', this.filteredCars.length);
 
                 // Update prev/next buttons
                 this.prevBtn.disabled = this.currentPage === 1;
@@ -1484,6 +1535,323 @@ Terima kasih!`;
                 carRental.nextPage();
             }
         });
+        // Rating Modal Functions
+        function openRatingModal(brand, model, carId) {
+            const modalTitle = TRANSLATIONS.rating.modal_title.replace(':brand', brand).replace(':model', model);
+            const modalSubtitle = TRANSLATIONS.rating.modal_subtitle;
+            const modalPlaceholder = TRANSLATIONS.rating.modal_placeholder;
+            const modalCancel = TRANSLATIONS.rating.modal_cancel;
+            const modalSubmit = TRANSLATIONS.rating.modal_submit;
+            const modalSelectPrompt = TRANSLATIONS.rating.modal_select_prompt;
+
+            // Create modal HTML
+            const modalHTML = `
+                <div id="ratingModal" style="
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0,0,0,0.7);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 9999;
+                    animation: fadeIn 0.3s ease;
+                ">
+                    <div style="
+                        background: white;
+                        border-radius: 1.5rem;
+                        padding: 2.5rem;
+                        max-width: 500px;
+                        width: 90%;
+                        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                        animation: slideUp 0.3s ease;
+                    ">
+                        <h2 style="
+                            font-family: var(--font-display);
+                            font-size: 1.5rem;
+                            color: var(--gray-900);
+                            margin-bottom: 0.5rem;
+                            text-align: center;
+                        ">${modalTitle}</h2>
+                        
+                        <p style="
+                            color: var(--gray-600);
+                            text-align: center;
+                            margin-bottom: 2rem;
+                            font-size: 0.9rem;
+                        ">${modalSubtitle}</p>
+                        
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <div id="starRating" style="font-size: 3rem; cursor: pointer;">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <p id="ratingText" style="
+                                margin-top: 1rem;
+                                color: var(--accent);
+                                font-weight: 600;
+                                font-size: 1.1rem;
+                            ">${modalSelectPrompt}</p>
+                        </div>
+                        
+                        <textarea id="ratingComment" 
+                            placeholder="${modalPlaceholder}"
+                            style="
+                                width: 100%;
+                                padding: 1rem;
+                                border: 2px solid var(--gray-200);
+                                border-radius: 1rem;
+                                font-family: var(--font-primary);
+                                font-size: 0.9rem;
+                                resize: vertical;
+                                min-height: 100px;
+                                margin-bottom: 1.5rem;
+                                outline: none;
+                                transition: all 0.3s;
+                            "
+                            onfocus="this.style.borderColor='var(--secondary)'"
+                            onblur="this.style.borderColor='var(--gray-200)'"
+                        ></textarea>
+                        
+                        <div style="display: flex; gap: 1rem;">
+                            <button onclick="closeRatingModal()" style="
+                                flex: 1;
+                                background: var(--gray-200);
+                                color: var(--gray-700);
+                                padding: 0.875rem 1.5rem;
+                                border: none;
+                                border-radius: 0.75rem;
+                                font-weight: 600;
+                                cursor: pointer;
+                                transition: all 0.3s;
+                                font-size: 0.9rem;
+                            " onmouseover="this.style.background='var(--gray-300)'" 
+                               onmouseout="this.style.background='var(--gray-200)'">
+                                ${modalCancel}
+                            </button>
+                            <button id="submitRatingBtn" onclick="submitRating(${carId}, '${brand}', '${model}')" style="
+                                flex: 1;
+                                background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+                                color: white;
+                                padding: 0.875rem 1.5rem;
+                                border: none;
+                                border-radius: 0.75rem;
+                                font-weight: 600;
+                                cursor: pointer;
+                                transition: all 0.3s;
+                                font-size: 0.9rem;
+                            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 10px 25px rgba(245, 158, 11, 0.4)'" 
+                               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                                ${modalSubmit}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add to body
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            // Add star rating interaction
+            const stars = document.querySelectorAll('#starRating i');
+            let selectedRating = 0;
+            
+            stars.forEach(star => {
+                star.addEventListener('mouseenter', function() {
+                    const rating = parseInt(this.dataset.rating);
+                    highlightStars(rating);
+                });
+                
+                star.addEventListener('click', function() {
+                    selectedRating = parseInt(this.dataset.rating);
+                    highlightStars(selectedRating);
+                    updateRatingText(selectedRating);
+                    
+                    // Store selected rating
+                    document.getElementById('ratingModal').dataset.rating = selectedRating;
+                });
+            });
+            
+            document.getElementById('starRating').addEventListener('mouseleave', function() {
+                if (selectedRating > 0) {
+                    highlightStars(selectedRating);
+                } else {
+                    highlightStars(0);
+                }
+            });
+            
+            function highlightStars(rating) {
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.className = 'fas fa-star';
+                        star.style.color = '#f59e0b';
+                    } else {
+                        star.className = 'far fa-star';
+                        star.style.color = '#cbd5e1';
+                    }
+                });
+            }
+            
+            function updateRatingText(rating) {
+                const texts = TRANSLATIONS.rating.modal_levels;
+                document.getElementById('ratingText').textContent = texts[rating] || TRANSLATIONS.rating.modal_select_prompt;
+            }
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeRatingModal() {
+            const modal = document.getElementById('ratingModal');
+            if (modal) {
+                modal.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    modal.remove();
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            }
+        }
+        
+        function submitRating(carId, brand, model) {
+            const modal = document.getElementById('ratingModal');
+            const rating = parseInt(modal.dataset.rating || 0);
+            const comment = document.getElementById('ratingComment').value;
+            
+            if (rating === 0) {
+                alert(TRANSLATIONS.rating.modal_required);
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitRatingBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = TRANSLATIONS.rating.sending;
+            submitBtn.disabled = true;
+            
+            // Send rating to server
+            fetch('/api/reviews/store', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: JSON.stringify({
+                    car_id: carId,
+                    rating: rating,
+                    review_text: comment || '',
+                    username: TRANSLATIONS.rating.default_username // You can add name input field if needed
+                })
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    return response.json().then(err => {
+                        throw new Error(err.message || 'Server error');
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                if (data.success) {
+                    // Success message
+                    modal.innerHTML = `
+                    <div style="
+                        background: white;
+                        border-radius: 1.5rem;
+                        padding: 3rem 2.5rem;
+                        max-width: 500px;
+                        width: 90%;
+                        text-align: center;
+                        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                    ">
+                        <div style="
+                            width: 80px;
+                            height: 80px;
+                            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin: 0 auto 1.5rem;
+                            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+                        ">
+                            <i class="fas fa-check" style="font-size: 2.5rem; color: white;"></i>
+                        </div>
+                        <h2 style="
+                            font-family: var(--font-display);
+                            font-size: 1.8rem;
+                            color: var(--gray-900);
+                            margin-bottom: 0.75rem;
+                        ">${TRANSLATIONS.rating.modal_success_title}</h2>
+                        <p style="
+                            color: var(--gray-600);
+                            font-size: 1rem;
+                            margin-bottom: 2rem;
+                            line-height: 1.6;
+                        ">${TRANSLATIONS.rating.modal_success_message
+                            .replace(':car', `${brand} ${model}`)
+                            .replace(':rating', rating)}</p>
+                        <button onclick="closeRatingModal()" style="
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            color: white;
+                            padding: 0.875rem 2rem;
+                            border: none;
+                            border-radius: 0.75rem;
+                            font-weight: 600;
+                            cursor: pointer;
+                            font-size: 0.9rem;
+                        ">
+                            ${TRANSLATIONS.rating.modal_success_close}
+                        </button>
+                    </div>
+                `;
+                
+                    // Auto close after 3 seconds
+                    setTimeout(() => {
+                        closeRatingModal();
+                        // Reload cars to update rating
+                        if (carRental) {
+                            carRental.loadCars();
+                        }
+                    }, 3000);
+                } else {
+                    alert(data.message || TRANSLATIONS.rating.modal_submit_error);
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error submitting rating:', error);
+                alert(TRANSLATIONS.rating.modal_save_error.replace(':message', error.message));
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+        
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            @keyframes slideUp {
+                from { transform: translateY(50px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html><?php /**PATH D:\PROJECT KKN\laravel-travel\resources\views/front/rental/sections/rental.blade.php ENDPATH**/ ?>

@@ -158,6 +158,7 @@ Route::prefix('driver')->name('driver.')->group(function () {
     Route::middleware(['auth', 'driver'])->group(function () {
         Route::get('/dashboard', [App\Http\Controllers\DriverDashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/data', [App\Http\Controllers\DriverDashboardController::class, 'getDashboardData'])->name('dashboard.data');
+        Route::patch('/status', [App\Http\Controllers\DriverDashboardController::class, 'updateDriverStatus'])->name('status.update');
         Route::patch('/bookings/{id}/status', [App\Http\Controllers\DriverDashboardController::class, 'updateBookingStatus'])->name('bookings.updateStatus');
         Route::patch('/vehicles/{id}/availability', [App\Http\Controllers\DriverDashboardController::class, 'updateVehicleAvailability'])->name('vehicles.updateAvailability');
         
@@ -180,9 +181,13 @@ Route::prefix('driver')->name('driver.')->group(function () {
             Route::patch('/{id}/update-status', [App\Http\Controllers\DriverDashboardController::class, 'updateBookingStatus'])->name('updateStatus');
         });
         
+        // Driver Profile Routes
+        Route::get('/profile', [App\Http\Controllers\DriverProfileController::class, 'edit'])->name('profile');
+        Route::put('/profile', [App\Http\Controllers\DriverProfileController::class, 'update'])->name('profile.update');
+        Route::put('/password', [App\Http\Controllers\DriverProfileController::class, 'updatePassword'])->name('password.update');
+        
         // Other driver routes
         Route::get('/bookings', function() { return view('driver.bookings'); })->name('bookings');
-        Route::get('/profile', function() { return view('driver.profile'); })->name('profile');
     });
 });
 
@@ -239,6 +244,11 @@ Route::get('/rental', [RentalController::class, 'index'])->name('rental');
 Route::get('/detail', [RentalController::class, 'detail'])->name('detail');
 Route::get('/booking', [RentalController::class, 'booking'])->name('booking');
 Route::get('cars/{slug}', [RentalController::class, 'detail'])->name('vehicle.details');
+
+// Rental Booking Routes
+Route::get('/rental/booking', [RentalController::class, 'booking'])->name('rental.booking');
+Route::post('/rental/booking', [RentalController::class, 'storeBooking'])->name('rental.booking.store');
+Route::get('/rental/booking/success/{booking}', [RentalController::class, 'bookingSuccess'])->name('rental.booking.success');
 Route::get('/cars/category/{slug}', [RentalController::class, 'showByCategory'])->name('cars.byCategory');
 Route::post('/car-request', [RentalController::class, 'store'])->name('car.request.store');
 Route::get('/car-price/{id}', [HomePageController::class, 'getCarPrice']);

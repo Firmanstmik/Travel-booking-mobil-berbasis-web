@@ -71,6 +71,7 @@ class Booking extends Model
         'pickup_date',
         'pickup_time',
         'duration_hours',
+        'package_type',
         'notes',
         'payment_method',
         'total_price',
@@ -343,6 +344,48 @@ class Booking extends Model
             $hours = $this->duration_hours % 24;
             return $days . ' hari' . ($hours > 0 ? ' ' . $hours . ' jam' : '');
         }
+    }
+
+    // Accessor untuk package type label
+    public function getPackageTypeLabelAttribute()
+    {
+        $labels = [
+            'per_day' => 'Per Hari',
+            'per_week' => 'Per Minggu',
+            'per_month' => 'Per Bulan',
+        ];
+
+        return $labels[$this->package_type] ?? 'Per Hari';
+    }
+
+    // Accessor untuk tanggal berakhir/selesai
+    public function getEndDateAttribute()
+    {
+        if (!$this->pickup_date || !$this->duration_hours) return null;
+        
+        $pickup = $this->pickup_date instanceof Carbon 
+            ? $this->pickup_date->copy() 
+            : Carbon::parse($this->pickup_date);
+        
+        if ($this->pickup_time) {
+            $pickup = Carbon::parse($pickup->format('Y-m-d') . ' ' . $this->pickup_time);
+        }
+        
+        return $pickup->addHours($this->duration_hours);
+    }
+
+    // Accessor untuk formatted end date
+    public function getFormattedEndDateAttribute()
+    {
+        $endDate = $this->end_date;
+        return $endDate ? $endDate->format('d M Y') : '-';
+    }
+
+    // Accessor untuk formatted end datetime
+    public function getFormattedEndDatetimeAttribute()
+    {
+        $endDate = $this->end_date;
+        return $endDate ? $endDate->format('d M Y H:i') : '-';
     }
 
     // Accessor untuk payment status badge class

@@ -258,7 +258,7 @@ class Tour extends Model
      */
     public function getWhatsappBookingUrlAttribute()
     {
-        $phoneNumber = config('app.default_whatsapp_number', '6281236893055');
+        $phoneNumber = config('app.default_whatsapp_number', '6287778327975');
         $message = "Halo, saya tertarik untuk booking paket tour {$this->title} ";
         $message .= "dengan harga {$this->formatted_price}. ";
         $message .= "Bisakah saya mendapatkan informasi lebih lanjut?";

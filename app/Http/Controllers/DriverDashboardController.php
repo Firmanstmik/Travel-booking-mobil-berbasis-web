@@ -407,6 +407,44 @@ class DriverDashboardController extends Controller
     }
 
     /**
+     * Update driver status (available/busy)
+     */
+    public function updateDriverStatus(Request $request)
+    {
+        try {
+            $request->validate([
+                'status' => 'required|in:available,busy'
+            ]);
+
+            $user = Auth::user();
+            $driver = Driver::where('user_id', $user->id)->first();
+            
+            if (!$driver) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Driver not found'
+                ], 404);
+            }
+            
+            $driver->update(['status' => $request->status]);
+
+            $statusText = $request->status === 'available' ? 'Siap Ditugaskan' : 'Sedang Mengemudi';
+
+            return response()->json([
+                'success' => true,
+                'message' => "Status berhasil diubah menjadi {$statusText}",
+                'status' => $driver->status
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('DriverDashboardController updateDriverStatus error: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update driver status'
+            ], 500);
+        }
+    }
+
+    /**
      * Get dashboard data via AJAX
      */
     public function getDashboardData()

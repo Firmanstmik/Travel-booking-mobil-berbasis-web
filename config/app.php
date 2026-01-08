@@ -123,4 +123,7 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    // Custom app-level defaults
+    'default_whatsapp_number' => env('APP_DEFAULT_WHATSAPP', '6287778327975'),
+
 ];

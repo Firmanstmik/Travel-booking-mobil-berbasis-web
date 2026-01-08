@@ -13,18 +13,24 @@ class UserSeeder extends Seeder
     public function run()
     {
         // Membuat User dengan Role Admin
-        $admin = User::create([
+        $admin = User::updateOrCreate(
+            ['email' => 'firmanmaulanastmik@gmail.com'],
+            [
             'name' => 'Firman Maulana',
-            'email' => 'firmanmaulanastmik@gmail.com',
-            'password' => bcrypt('12345'), // Ganti dengan password yang aman
-        ]);
+            'password' => '12345', // Ganti dengan password yang aman
+            'role' => 'admin',
+            ]
+        );
 
         // Membuat User dengan Role User
-        $user = User::create([
+        $user = User::updateOrCreate(
+            ['email' => 'user@example.com'],
+            [
             'name' => 'Regular User',
-            'email' => 'user@example.com',
-            'password' => bcrypt('password'), // Ganti dengan password yang aman
-        ]);
+            'password' => 'password', // Ganti dengan password yang aman
+            'role' => 'user',
+            ]
+        );
 
         // Menetapkan Role ke User
         $admin->assignRole('admin'); // Memberikan role admin

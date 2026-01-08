@@ -1,0 +1,588 @@
+/* ====================================
+   DARK & LIGHT MODE - THEME SYSTEM
+   Atlas Transport Travel Mobil
+   ==================================== */
+
+/* ===== ROOT VARIABLES (LIGHT MODE DEFAULT) ===== */
+:root {
+    /* Background Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --bg-hover: #e2e8f0;
+    
+    /* Text Colors */
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-tertiary: #64748b;
+    --text-muted: #94a3b8;
+    
+    /* Border Colors */
+    --border-primary: #e2e8f0;
+    --border-secondary: #cbd5e1;
+    --border-tertiary: #94a3b8;
+    
+    /* Card & Surface */
+    --card-bg: #ffffff;
+    --card-hover-bg: #f8fafc;
+    --card-shadow: rgba(0, 0, 0, 0.08);
+    --card-shadow-hover: rgba(0, 0, 0, 0.12);
+    
+    /* Sidebar (Admin) */
+    --sidebar-bg: #1e293b;
+    --sidebar-gradient-start: #1e293b;
+    --sidebar-gradient-end: #0f172a;
+    --sidebar-hover: #334155;
+    --sidebar-text: rgba(255, 255, 255, 0.7);
+    --sidebar-text-active: #ffffff;
+    
+    /* Topbar */
+    --topbar-bg: #ffffff;
+    --topbar-text: #64748b;
+    --topbar-shadow: rgba(0, 0, 0, 0.1);
+    
+    /* Content Area */
+    --content-bg: #f8fafc;
+    
+    /* Primary Colors (Brand) */
+    --primary-color: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-light: #6366f1;
+    
+    /* Secondary Colors */
+    --secondary-color: #667eea;
+    --secondary-dark: #5a6fd8;
+    
+    /* Alert & Status Colors */
+    --success-color: #22c55e;
+    --success-bg: #f0fdf4;
+    --warning-color: #f59e0b;
+    --warning-bg: #fffbeb;
+    --danger-color: #ef4444;
+    --danger-bg: #fef2f2;
+    --info-color: #3b82f6;
+    --info-bg: #eff6ff;
+    
+    /* Table */
+    --table-header-bg: #f8fafc;
+    --table-hover-bg: #f8fafc;
+    --table-border: #e2e8f0;
+    
+    /* Input & Forms */
+    --input-bg: #ffffff;
+    --input-border: #e2e8f0;
+    --input-text: #1e293b;
+    --input-placeholder: #94a3b8;
+    --input-focus-border: #4f46e5;
+    
+    /* Modal & Overlay */
+    --modal-bg: #ffffff;
+    --modal-overlay: rgba(0, 0, 0, 0.5);
+    
+    /* Scroll */
+    --scroll-track: #f1f5f9;
+    --scroll-thumb: linear-gradient(135deg, #667eea, #764ba2);
+    
+    /* Theme Toggle */
+    --toggle-bg: #cbd5e1;
+    --toggle-slider: #ffffff;
+    
+    /* Shadow & Effects */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== DARK MODE VARIABLES ===== */
+[data-theme="dark"] {
+    /* Background Colors */
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --bg-hover: #475569;
+    
+    /* Text Colors */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Border Colors */
+    --border-primary: #334155;
+    --border-secondary: #475569;
+    --border-tertiary: #64748b;
+    
+    /* Card & Surface */
+    --card-bg: #1e293b;
+    --card-hover-bg: #334155;
+    --card-shadow: rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: rgba(0, 0, 0, 0.5);
+    
+    /* Sidebar (Admin) - Lighter in dark mode */
+    --sidebar-bg: #1e293b;
+    --sidebar-gradient-start: #1e293b;
+    --sidebar-gradient-end: #0f172a;
+    --sidebar-hover: #475569;
+    --sidebar-text: rgba(255, 255, 255, 0.7);
+    --sidebar-text-active: #ffffff;
+    
+    /* Topbar */
+    --topbar-bg: #1e293b;
+    --topbar-text: #cbd5e1;
+    --topbar-shadow: rgba(0, 0, 0, 0.3);
+    
+    /* Content Area */
+    --content-bg: #0f172a;
+    
+    /* Alert & Status Colors (slightly adjusted for dark mode) */
+    --success-color: #4ade80;
+    --success-bg: #14532d;
+    --warning-color: #fbbf24;
+    --warning-bg: #451a03;
+    --danger-color: #f87171;
+    --danger-bg: #450a0a;
+    --info-color: #60a5fa;
+    --info-bg: #1e3a8a;
+    
+    /* Table */
+    --table-header-bg: #1e293b;
+    --table-hover-bg: #334155;
+    --table-border: #334155;
+    
+    /* Input & Forms */
+    --input-bg: #1e293b;
+    --input-border: #334155;
+    --input-text: #f1f5f9;
+    --input-placeholder: #64748b;
+    --input-focus-border: #6366f1;
+    
+    /* Modal & Overlay */
+    --modal-bg: #1e293b;
+    --modal-overlay: rgba(0, 0, 0, 0.7);
+    
+    /* Scroll */
+    --scroll-track: #1e293b;
+    --scroll-thumb: linear-gradient(135deg, #667eea, #764ba2);
+    
+    /* Theme Toggle */
+    --toggle-bg: #4f46e5;
+    --toggle-slider: #fbbf24;
+    
+    /* Shadow & Effects */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.8);
+}
+
+/* ===== GLOBAL STYLES WITH THEME SUPPORT ===== */
+body {
+    background-color: var(--content-bg) !important;
+    color: var(--text-primary) !important;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Card Styles */
+.card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+    box-shadow: 0 4px 20px var(--card-shadow) !important;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 30px var(--card-shadow-hover) !important;
+}
+
+.card-header {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+.card-body {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+.card-footer {
+    background-color: var(--bg-secondary) !important;
+    border-top-color: var(--border-primary) !important;
+}
+
+/* Table Styles */
+.table {
+    color: var(--text-primary) !important;
+    border-color: var(--table-border) !important;
+}
+
+.table thead th {
+    background-color: var(--table-header-bg) !important;
+    color: var(--text-secondary) !important;
+    border-color: var(--table-border) !important;
+}
+
+.table tbody td {
+    border-color: var(--table-border) !important;
+    color: var(--text-primary) !important;
+}
+
+.table tbody tr:hover {
+    background-color: var(--table-hover-bg) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Form Styles */
+.form-control,
+.form-select {
+    background-color: var(--input-bg) !important;
+    color: var(--input-text) !important;
+    border-color: var(--input-border) !important;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--input-bg) !important;
+    color: var(--input-text) !important;
+    border-color: var(--input-focus-border) !important;
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--input-placeholder) !important;
+}
+
+.form-label {
+    color: var(--text-secondary) !important;
+}
+
+/* Input Group */
+.input-group-text {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--input-border) !important;
+}
+
+/* Modal Styles */
+.modal-content {
+    background-color: var(--modal-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.modal-header {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+.modal-footer {
+    background-color: var(--bg-secondary) !important;
+    border-top-color: var(--border-primary) !important;
+}
+
+.modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Dropdown Styles */
+.dropdown-menu {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+    box-shadow: var(--shadow-lg);
+}
+
+.dropdown-item {
+    color: var(--text-primary) !important;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+.dropdown-divider {
+    border-color: var(--border-primary) !important;
+}
+
+/* Alert Styles */
+.alert {
+    border: none !important;
+    border-radius: 12px !important;
+}
+
+.alert-success {
+    background-color: var(--success-bg) !important;
+    color: var(--success-color) !important;
+}
+
+.alert-warning {
+    background-color: var(--warning-bg) !important;
+    color: var(--warning-color) !important;
+}
+
+.alert-danger {
+    background-color: var(--danger-bg) !important;
+    color: var(--danger-color) !important;
+}
+
+.alert-info {
+    background-color: var(--info-bg) !important;
+    color: var(--info-color) !important;
+}
+
+/* Badge Styles */
+.badge {
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+}
+
+/* Text Utilities */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* Border Utilities */
+.border {
+    border-color: var(--border-primary) !important;
+}
+
+.border-top {
+    border-top-color: var(--border-primary) !important;
+}
+
+.border-bottom {
+    border-bottom-color: var(--border-primary) !important;
+}
+
+.border-start {
+    border-left-color: var(--border-primary) !important;
+}
+
+.border-end {
+    border-right-color: var(--border-primary) !important;
+}
+
+/* Background Utilities */
+.bg-light {
+    background-color: var(--bg-secondary) !important;
+}
+
+.bg-white {
+    background-color: var(--bg-primary) !important;
+}
+
+/* List Group */
+.list-group-item {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.list-group-item:hover {
+    background-color: var(--bg-hover) !important;
+}
+
+/* Pagination */
+.page-link {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.page-link:hover {
+    background-color: var(--bg-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    opacity: 0.8;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: var(--bg-secondary) !important;
+}
+
+.breadcrumb-item a {
+    color: var(--text-secondary) !important;
+}
+
+.breadcrumb-item.active {
+    color: var(--text-primary) !important;
+}
+
+/* Nav Tabs */
+.nav-tabs {
+    border-bottom-color: var(--border-primary) !important;
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-secondary) !important;
+    border-color: transparent !important;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: var(--border-primary) !important;
+    color: var(--text-primary) !important;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) var(--border-primary) var(--card-bg) !important;
+}
+
+/* Progress Bar */
+.progress {
+    background-color: var(--bg-secondary) !important;
+}
+
+/* Accordion */
+.accordion-item {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.accordion-button {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--bg-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+.accordion-button:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.25);
+}
+
+.accordion-body {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Offcanvas */
+.offcanvas {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+.offcanvas-header {
+    border-bottom-color: var(--border-primary) !important;
+}
+
+.offcanvas-footer {
+    border-top-color: var(--border-primary) !important;
+}
+
+/* Toast */
+.toast {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+.toast-header {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-bottom-color: var(--border-primary) !important;
+}
+
+/* Image Overlay Dark Mode Fix */
+[data-theme="dark"] img {
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+[data-theme="dark"] img:hover {
+    opacity: 1;
+}
+
+/* Link Colors */
+a {
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* HR */
+hr {
+    border-color: var(--border-primary) !important;
+    opacity: 1;
+}
+
+/* Code Blocks */
+code, pre {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-primary) !important;
+}
+
+/* Smooth Transitions */
+* {
+    transition: background-color 0.3s ease, 
+                color 0.3s ease, 
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Prevent flash of unstyled content */
+html {
+    background-color: var(--content-bg);
+}
+
+/* Theme specific adjustments for gradients */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .card-header {
+    filter: brightness(1.1);
+}
+
+/* Fix for Bootstrap close button in dark mode */
+[data-theme="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+

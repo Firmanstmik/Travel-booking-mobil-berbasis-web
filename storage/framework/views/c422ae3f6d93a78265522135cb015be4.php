@@ -22,6 +22,9 @@
     <link rel="stylesheet" href="<?php echo e(asset('front/assets/css/vendor/classic.css')); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('front/assets/css/vendor/classic.date.css')); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('front/assets/css/app.css')); ?>">
+    
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="<?php echo e(asset('css/theme.css')); ?>">
 
     <!-- Custom CSS untuk Scroll to Top, WhatsApp Button, Modal & Scroll Animations -->
     <style>
@@ -197,10 +200,18 @@
         }
 
         /* WhatsApp Button */
-        .whatsapp-btn {
+        /* WhatsApp Container */
+        .whatsapp-container {
             position: fixed;
             bottom: 20px;
             right: 20px;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .whatsapp-btn {
             width: 60px;
             height: 60px;
             background: linear-gradient(135deg, #25d366, #128c7e);
@@ -210,32 +221,90 @@
             cursor: pointer;
             font-size: 28px;
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-            z-index: 1001;
             display: flex;
             align-items: center;
             justify-content: center;
             text-decoration: none;
             transition: all 0.3s ease-in-out;
             animation: pulse 2s infinite;
+            position: relative;
+            z-index: 1002; /* Lebih tinggi dari tooltip */
+            pointer-events: auto; /* Memastikan bisa diklik */
         }
-
+        
         .whatsapp-btn:hover {
             background: linear-gradient(135deg, #128c7e, #075e54);
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.05);
             box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
             color: white;
             text-decoration: none;
             animation: none;
         }
-
+        
         .whatsapp-btn:active {
             transform: scale(0.95);
         }
-
+        
         /* WhatsApp SVG Icon */
         .whatsapp-btn svg {
             width: 36px;
             height: 36px;
+        }
+        
+        /* WhatsApp Tooltip */
+        .whatsapp-tooltip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            animation: slideInFromRight 0.6s ease-out, bounce 2s ease-in-out 2s infinite;
+            border: 2px solid rgba(37, 211, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+            pointer-events: none; /* Agar tidak menghalangi klik tombol */
+        }
+        
+        .whatsapp-tooltip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        .tooltip-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: #25d366;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tooltip-emoji {
+            font-size: 20px;
+            animation: wave 1s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Hover effect on container */
+        .whatsapp-container:hover .whatsapp-tooltip {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+            border-color: rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-container:hover .tooltip-emoji {
+            animation: wave 0.5s ease-in-out infinite;
         }
 
         /* Pulse Animation for WhatsApp Button */
@@ -248,6 +317,51 @@
             }
             100% {
                 box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            }
+        }
+        
+        /* Tooltip Animations */
+        @keyframes slideInFromRight {
+            0% {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-5px);
+            }
+            60% {
+                transform: translateY(-3px);
+            }
+        }
+        
+        @keyframes wave {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-15deg);
+            }
+            75% {
+                transform: rotate(15deg);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
             }
         }
 
@@ -352,6 +466,72 @@
             border: 1px solid #e9ecef;
         }
 
+        /* WhatsApp Message Options */
+        .whatsapp-message-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .message-option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .message-option:hover {
+            background: #e9ecef;
+            border-color: #25d366;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.15);
+        }
+
+        .message-option-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .message-option-content {
+            display: inline-block;
+            vertical-align: middle;
+            width: calc(100% - 50px);
+        }
+
+        .message-option-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .message-option-preview {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .message-option-arrow {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #25d366;
+            font-size: 18px;
+        }
+
         .btn-cancel:hover {
             background: #e9ecef;
             transform: translateY(-1px);
@@ -400,9 +580,13 @@
                 font-size: 16px;
             }
             
-            .whatsapp-btn {
+            .whatsapp-container {
                 bottom: 20px;
                 right: 15px;
+                gap: 10px;
+            }
+            
+            .whatsapp-btn {
                 width: 55px;
                 height: 55px;
                 font-size: 24px;
@@ -412,10 +596,43 @@
                 width: 28px;
                 height: 28px;
             }
+            
+            .whatsapp-tooltip {
+                padding: 10px 16px;
+            }
+            
+            .tooltip-text {
+                font-size: 13px;
+            }
+            
+            .tooltip-emoji {
+                font-size: 18px;
+            }
 
             .whatsapp-modal-content {
                 margin: 20% auto;
                 width: 95%;
+            }
+
+            .whatsapp-modal-body {
+                padding: 20px 15px;
+            }
+
+            .message-option {
+                padding: 14px;
+            }
+
+            .message-option-icon {
+                font-size: 20px;
+                margin-right: 10px;
+            }
+
+            .message-option-title {
+                font-size: 14px;
+            }
+
+            .message-option-preview {
+                font-size: 12px;
             }
 
             /* Reduce animation distance on mobile */
@@ -445,9 +662,13 @@
                 font-size: 14px;
             }
             
-            .whatsapp-btn {
+            .whatsapp-container {
                 bottom: 15px;
                 right: 10px;
+                gap: 8px;
+            }
+            
+            .whatsapp-btn {
                 width: 50px;
                 height: 50px;
                 font-size: 20px;
@@ -456,6 +677,18 @@
             .whatsapp-btn svg {
                 width: 24px;
                 height: 24px;
+            }
+            
+            .whatsapp-tooltip {
+                padding: 8px 12px;
+            }
+            
+            .tooltip-text {
+                font-size: 12px;
+            }
+            
+            .tooltip-emoji {
+                font-size: 16px;
             }
 
             .whatsapp-modal-content {
@@ -468,6 +701,36 @@
 
             .whatsapp-modal-body {
                 padding: 20px 15px;
+            }
+
+            .whatsapp-message-options {
+                gap: 10px;
+            }
+
+            .message-option {
+                padding: 12px;
+            }
+
+            .message-option-icon {
+                font-size: 18px;
+                margin-right: 8px;
+            }
+
+            .message-option-content {
+                width: calc(100% - 40px);
+            }
+
+            .message-option-title {
+                font-size: 13px;
+            }
+
+            .message-option-preview {
+                font-size: 11px;
+            }
+
+            .message-option-arrow {
+                font-size: 16px;
+                right: 12px;
             }
         }
 
@@ -543,24 +806,183 @@
                 <p>🚗 Car Rental & Tourism Services</p>
             </div>
             <div class="whatsapp-modal-body">
-                <p><strong>Hubungi kami sekarang!</strong><br>
-                Dapatkan penawaran terbaik untuk layanan car rental dan paket wisata di Lombok.</p>
-                <div class="whatsapp-modal-buttons">
-                    <button class="whatsapp-modal-btn btn-cancel" onclick="closeWhatsAppModal()">Nanti Saja</button>
-                    <button class="whatsapp-modal-btn btn-whatsapp" onclick="openWhatsApp()">💬 Chat Sekarang</button>
+                <p><strong>Pilih pesan yang ingin dikirim:</strong><br>
+                Pilih salah satu pesan di bawah untuk memulai chat dengan admin.</p>
+                <div class="whatsapp-message-options">
+                    <div class="message-option" onclick="if(typeof window.sendWhatsAppMessage === 'function') { window.sendWhatsAppMessage('Halo, saya tertarik dengan layanan car rental di Lombok. Bisa minta informasi lebih lanjut?'); }">
+                        <span class="message-option-icon">🚗</span>
+                        <div class="message-option-content">
+                            <div class="message-option-title">Informasi Car Rental</div>
+                            <div class="message-option-preview">Halo, saya tertarik dengan layanan car rental di Lombok. Bisa minta informasi lebih lanjut?</div>
+                        </div>
+                        <span class="message-option-arrow">→</span>
+                    </div>
+                    <div class="message-option" onclick="if(typeof window.sendWhatsAppMessage === 'function') { window.sendWhatsAppMessage('Halo, saya ingin booking mobil untuk wisata di Lombok. Bagaimana cara bookingnya?'); }">
+                        <span class="message-option-icon">📅</span>
+                        <div class="message-option-content">
+                            <div class="message-option-title">Cara Booking</div>
+                            <div class="message-option-preview">Halo, saya ingin booking mobil untuk wisata di Lombok. Bagaimana cara bookingnya?</div>
+                        </div>
+                        <span class="message-option-arrow">→</span>
+                    </div>
+                    <div class="message-option" onclick="if(typeof window.sendWhatsAppMessage === 'function') { window.sendWhatsAppMessage('Halo, berapa harga sewa mobil per hari? Apakah ada paket harian atau mingguan?'); }">
+                        <span class="message-option-icon">💰</span>
+                        <div class="message-option-content">
+                            <div class="message-option-title">Tanya Harga</div>
+                            <div class="message-option-preview">Halo, berapa harga sewa mobil per hari? Apakah ada paket harian atau mingguan?</div>
+                        </div>
+                        <span class="message-option-arrow">→</span>
+                    </div>
+                    <div class="message-option" onclick="if(typeof window.sendWhatsAppMessage === 'function') { window.sendWhatsAppMessage('Halo, apakah ada paket wisata yang tersedia? Bisa minta informasi paket wisata Lombok?'); }">
+                        <span class="message-option-icon">🗺️</span>
+                        <div class="message-option-content">
+                            <div class="message-option-title">Paket Wisata</div>
+                            <div class="message-option-preview">Halo, apakah ada paket wisata yang tersedia? Bisa minta informasi paket wisata Lombok?</div>
+                        </div>
+                        <span class="message-option-arrow">→</span>
+                    </div>
+                    <div class="message-option" onclick="if(typeof window.sendWhatsAppMessage === 'function') { window.sendWhatsAppMessage('Halo, saya ingin bertanya tentang syarat dan ketentuan sewa mobil. Bisa dijelaskan?'); }">
+                        <span class="message-option-icon">📋</span>
+                        <div class="message-option-content">
+                            <div class="message-option-title">Syarat & Ketentuan</div>
+                            <div class="message-option-preview">Halo, saya ingin bertanya tentang syarat dan ketentuan sewa mobil. Bisa dijelaskan?</div>
+                        </div>
+                        <span class="message-option-arrow">→</span>
+                    </div>
+                    <div class="message-option" onclick="if(typeof window.sendWhatsAppMessage === 'function') { window.sendWhatsAppMessage('Halo, saya ingin chat dengan admin untuk pertanyaan lainnya.'); }">
+                        <span class="message-option-icon">💬</span>
+                        <div class="message-option-content">
+                            <div class="message-option-title">Chat Umum</div>
+                            <div class="message-option-preview">Halo, saya ingin chat dengan admin untuk pertanyaan lainnya.</div>
+                        </div>
+                        <span class="message-option-arrow">→</span>
+                    </div>
+                </div>
+                <div class="whatsapp-modal-buttons" style="margin-top: 20px;">
+                    <button class="whatsapp-modal-btn btn-cancel" onclick="closeWhatsAppModal()" style="width: 100%;">Tutup</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Theme Toggle Button (Floating) -->
+    <div style="position: fixed; bottom: 150px; right: 20px; z-index: 1000;">
+        <?php echo $__env->make('components.theme-toggle', ['variant' => 'button', 'showTooltip' => true], \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    </div>
+
     <!-- WhatsApp Floating Button -->
-    <a href="#" class="whatsapp-btn" title="Chat via WhatsApp">
-        <svg viewBox="0 0 32 32" width="32" height="32">
-            <path fill="white" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 1.164.23 1.85.043.257-.06.57-.047.855-.134.71-.217 1.567-.53 1.867-1.18.116-.238.145-.602.072-.71-.132-.17-.702-.315-1.05-.49-1.585-.802-1.38-.874-1.565-.874"/>
-            <path fill="white" d="M15.867 4.904c-5.423 0-9.837 4.414-9.837 9.837 0 1.773.474 3.432 1.302 4.866L5.438 23.69l4.197-1.86c1.35.73 2.895 1.145 4.532 1.145 5.423 0 9.837-4.414 9.837-9.837S21.29 4.904 15.867 4.904m0 17.83c-1.502 0-2.895-.402-4.083-1.088l-.29-.173-3.013 1.335 1.335-3.013-.173-.29c-.686-1.188-1.088-2.581-1.088-4.083 0-4.4 3.587-7.987 7.987-7.987s7.987 3.587 7.987 7.987-3.587 7.987-7.987 7.987"/>
-            <circle cx="15.867" cy="14.741" r="11.5" fill="none" stroke="white" stroke-width="1"/>
-        </svg>
-    </a>
+    <div class="whatsapp-container">
+        <a href="#" class="whatsapp-btn" id="whatsappFloatingBtn" title="Chat via WhatsApp">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+                <path fill="white" d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 1.164.23 1.85.043.257-.06.57-.047.855-.134.71-.217 1.567-.53 1.867-1.18.116-.238.145-.602.072-.71-.132-.17-.702-.315-1.05-.49-1.585-.802-1.38-.874-1.565-.874"/>
+                <path fill="white" d="M15.867 4.904c-5.423 0-9.837 4.414-9.837 9.837 0 1.773.474 3.432 1.302 4.866L5.438 23.69l4.197-1.86c1.35.73 2.895 1.145 4.532 1.145 5.423 0 9.837-4.414 9.837-9.837S21.29 4.904 15.867 4.904m0 17.83c-1.502 0-2.895-.402-4.083-1.088l-.29-.173-3.013 1.335 1.335-3.013-.173-.29c-.686-1.188-1.088-2.581-1.088-4.083 0-4.4 3.587-7.987 7.987-7.987s7.987 3.587 7.987 7.987-3.587 7.987-7.987 7.987"/>
+                <circle cx="15.867" cy="14.741" r="11.5" fill="none" stroke="white" stroke-width="1"/>
+            </svg>
+        </a>
+        <div class="whatsapp-tooltip">
+            <span class="tooltip-text">Chat Yukkk</span>
+            <div class="tooltip-emoji">💬</div>
+        </div>
+    </div>
+
+    <!-- Inline Script untuk WhatsApp Button - Pastikan langsung jalan -->
+    <script>
+        (function() {
+            // Fungsi untuk buka modal WhatsApp
+            function openWhatsAppModal() {
+                var modal = document.getElementById('whatsappModal');
+                if (modal) {
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            // Fungsi untuk kirim pesan ke WhatsApp
+            function sendWhatsAppMessage(message) {
+                var phoneNumber = '6287778327975'; // Nomor: 087778327975
+                var whatsappUrl = 'https://wa.me/' + phoneNumber + '?text=' + encodeURIComponent(message);
+                
+                // Tutup modal
+                var modal = document.getElementById('whatsappModal');
+                if (modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+                
+                // Buka WhatsApp
+                window.open(whatsappUrl, '_blank');
+            }
+
+            // Setup tombol WhatsApp
+            function setupButton() {
+                var btn = document.getElementById('whatsappFloatingBtn');
+                if (btn) {
+                    btn.onclick = function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        openWhatsAppModal();
+                        return false;
+                    };
+                }
+            }
+
+            // Setup saat DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setupButton);
+            } else {
+                setupButton();
+            }
+
+            // Fungsi untuk tutup modal
+            function closeWhatsAppModal() {
+                var modal = document.getElementById('whatsappModal');
+                if (modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            }
+
+            // Setup tombol close modal
+            function setupCloseButton() {
+                var closeBtn = document.querySelector('.close');
+                if (closeBtn) {
+                    closeBtn.onclick = function() {
+                        closeWhatsAppModal();
+                    };
+                }
+
+                // Close saat klik di luar modal
+                var modal = document.getElementById('whatsappModal');
+                if (modal) {
+                    modal.onclick = function(e) {
+                        if (e.target === modal) {
+                            closeWhatsAppModal();
+                        }
+                    };
+                }
+
+                // Close dengan tombol Tutup
+                var cancelBtn = document.querySelector('.btn-cancel');
+                if (cancelBtn) {
+                    cancelBtn.onclick = function() {
+                        closeWhatsAppModal();
+                    };
+                }
+            }
+
+            // Setup close button saat DOM ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setupCloseButton);
+            } else {
+                setupCloseButton();
+            }
+
+            // Expose fungsi ke global scope
+            window.openWhatsAppModal = openWhatsAppModal;
+            window.sendWhatsAppMessage = sendWhatsAppMessage;
+            window.closeWhatsAppModal = closeWhatsAppModal;
+        })();
+    </script>
 
     <!-- FOOTER START -->
     <?php echo $__env->make('partials.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
@@ -578,9 +1000,28 @@
     <script src="<?php echo e(asset('front/assets/js/vendor/picker.date.js')); ?>"></script>
     <script src="<?php echo e(asset('front/assets/js/date.js')); ?>"></script>
     <script src="<?php echo e(asset('front/assets/js/app.js')); ?>"></script>
+    
+    <!-- Theme Toggle JS -->
+    <script src="<?php echo e(asset('js/theme-toggle.js')); ?>"></script>
 
     <!-- Custom JavaScript untuk Scroll to Top, WhatsApp Button, Modal & Scroll Animations -->
     <script>
+        // ===== WHATSAPP MODAL FUNCTION - HARUS DITETAPKAN DI AWAL =====
+        // Pastikan fungsi tersedia secara global sebelum digunakan
+        window.openWhatsAppModal = function() {
+            const modal = document.getElementById('whatsappModal');
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                
+                // Animate modal content
+                const modalContent = modal.querySelector('.whatsapp-modal-content');
+                if (modalContent) {
+                    modalContent.style.animation = 'slideIn 0.3s ease';
+                }
+            }
+        };
+
         // ===== ENHANCED SCROLL ANIMATIONS =====
         class ScrollAnimator {
             constructor() {
@@ -931,25 +1372,46 @@
             });
         });
 
-        // WhatsApp Modal Functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const whatsappBtn = document.querySelector('.whatsapp-btn');
-            const modal = document.getElementById('whatsappModal');
-            const closeBtn = document.querySelector('.close');
-            
-            // Show modal when WhatsApp button clicked
+        // Alias untuk kompatibilitas (fungsi utama sudah didefinisikan di atas)
+        function openWhatsAppModal() {
+            if (window.openWhatsAppModal) {
+                window.openWhatsAppModal();
+            }
+        }
+
+        // Function to setup WhatsApp button - bisa dipanggil kapan saja
+        function setupWhatsAppButton() {
+            const whatsappBtn = document.getElementById('whatsappFloatingBtn');
             if (whatsappBtn) {
                 whatsappBtn.addEventListener('click', function(e) {
                     e.preventDefault();
-                    modal.style.display = 'block';
-                    document.body.style.overflow = 'hidden'; // Prevent background scrolling
-                    
-                    // Animate modal content
-                    const modalContent = modal.querySelector('.whatsapp-modal-content');
-                    modalContent.style.animation = 'slideIn 0.3s ease';
+                    e.stopPropagation();
+                    console.log('WhatsApp button clicked!');
+                    openWhatsAppModal();
+                    return false;
                 });
             }
+        }
 
+        // Setup WhatsApp button - multiple attempts untuk memastikan terpasang
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupWhatsAppButton);
+        } else {
+            setupWhatsAppButton();
+        }
+        
+        // Fallback dengan window.onload
+        window.addEventListener('load', function() {
+            setupWhatsAppButton();
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // WhatsApp Floating Button Click Handler
+            setupWhatsAppButton();
+
+            const modal = document.getElementById('whatsappModal');
+            const closeBtn = document.querySelector('.close');
+            
             // Close modal when X clicked
             if (closeBtn) {
                 closeBtn.addEventListener('click', function() {
@@ -958,15 +1420,17 @@
             }
 
             // Close modal when clicking outside
-            window.addEventListener('click', function(event) {
-                if (event.target === modal) {
-                    closeWhatsAppModal();
-                }
-            });
+            if (modal) {
+                window.addEventListener('click', function(event) {
+                    if (event.target === modal) {
+                        closeWhatsAppModal();
+                    }
+                });
+            }
 
             // Close modal on ESC key press
             document.addEventListener('keydown', function(event) {
-                if (event.key === 'Escape' && modal.style.display === 'block') {
+                if (event.key === 'Escape' && modal && modal.style.display === 'block') {
                     closeWhatsAppModal();
                 }
             });
@@ -987,39 +1451,13 @@
             }, 300);
         }
 
-        // Function to open WhatsApp
-        function openWhatsApp() {
-            // ===== KONFIGURASI WHATSAPP - GANTI SESUAI KEBUTUHAN =====
-            const phoneNumber = '6287865312090'; // Ganti dengan nomor WhatsApp Anda (format: 62xxxxx)
-            const companyName = 'Atlas Transport'; // Nama perusahaan
-            const currentPage = window.location.pathname;
-            let pageContext = 'website';
+        // Function to send WhatsApp message with custom message
+        function sendWhatsAppMessage(message) {
+            // ===== KONFIGURASI WHATSAPP =====
+            const phoneNumber = '6287778327975'; // Nomor WhatsApp: 087778327975 (format: 62xxxxx)
             
-            // Detect current page for context
-            if (currentPage.includes('cars')) {
-                pageContext = 'halaman mobil';
-            } else if (currentPage.includes('about')) {
-                pageContext = 'halaman tentang kami';
-            } else if (currentPage.includes('contact')) {
-                pageContext = 'halaman kontak';
-            } else if (currentPage.includes('booking')) {
-                pageContext = 'halaman booking';
-            }
-            
-            const message = `Halo *${companyName}*! 👋
-
-Saya mengunjungi ${pageContext} Anda dan tertarik dengan layanan car rental yang ditawarkan.
-
-Bisakah Anda memberikan informasi mengenai:
-🚗 Harga Booking Mobil
-🚙 Jenis mobil yang tersedia  
-🗺️ Paket wisata yang ditawarkan
-📋 Syarat dan ketentuan rental
-
-Terima kasih! 🙏✨`;
-            
-            // Menggunakan URL API WhatsApp
-            const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+            // Menggunakan URL WhatsApp dengan pesan yang dipilih
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
             
             // Close modal and open WhatsApp
             closeWhatsAppModal();

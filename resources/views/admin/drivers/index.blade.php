@@ -2,6 +2,92 @@
 
 @section('title', 'Management Driver')
 
+@push('styles')
+<style>
+    .filter-card {
+        background: linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #1e40af 100%);
+        color: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .filter-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.15), transparent 55%);
+        pointer-events: none;
+    }
+
+    .filter-card .card-header {
+        background: rgba(17, 24, 39, 0.35);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+    }
+
+    .filter-card .card-body {
+        background: rgba(15, 23, 42, 0.85);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+    }
+
+    .filter-card .card-body label,
+    .filter-card .card-body .form-label,
+    .filter-card .card-body .fw-bold,
+    .filter-card .card-body .text-white {
+        color: #f8fafc !important;
+    }
+
+    .filter-card .card-body .text-white-50 {
+        color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .filter-card .form-control,
+    .filter-card .form-select {
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(15, 23, 42, 0.15);
+        color: #1f2937;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-card .form-control:focus,
+    .filter-card .form-select:focus {
+        border-color: rgba(59, 130, 246, 0.6);
+        box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18);
+        transform: translateY(-1px);
+    }
+
+    .filter-card .input-group-text {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        color: #1f2937;
+    }
+
+    .filter-card .btn-warning {
+        border: none;
+        box-shadow: 0 12px 25px rgba(234, 179, 8, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-card .btn-warning:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(234, 179, 8, 0.45);
+    }
+
+    .filter-card .btn-outline-light {
+        border-color: rgba(255, 255, 255, 0.6);
+        color: #ffffff;
+    }
+
+    .filter-card .btn-outline-light:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container-fluid">
     <!-- Header -->
@@ -96,8 +182,8 @@
     </div>
 
     <!-- Filter Section -->
-    <div class="card border-0 shadow-lg mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-        <div class="card-header border-0 py-4" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+    <div class="card border-0 shadow-lg mb-4 filter-card">
+        <div class="card-header border-0 py-4">
             <h5 class="mb-0 fw-bold text-white">
                 <i class="fas fa-search me-3 text-warning"></i>Filter & Pencarian Driver
             </h5>

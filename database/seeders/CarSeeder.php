@@ -30,7 +30,7 @@ class CarSeeder extends Seeder
                 'transmission' => 'automatic',
                 'features' => ['AC', 'Power Steering', 'Electric Windows', 'Central Lock', 'Audio System', 'Airbags', 'ABS'],
                 'is_available' => true,
-                'whatsapp_number' => '6281236893055'
+                'whatsapp_number' => '6287778327975'
             ],
             [
                 'brand' => 'Honda',
@@ -48,7 +48,7 @@ class CarSeeder extends Seeder
                 'transmission' => 'cvt',
                 'features' => ['AC', 'Power Steering', 'Electric Windows', 'Central Lock', 'Audio System', 'Reverse Camera', 'Airbags', 'ABS', 'Cruise Control'],
                 'is_available' => true,
-                'whatsapp_number' => '6281236893055'
+                'whatsapp_number' => '6287778327975'
             ],
             [
                 'brand' => 'Toyota',
@@ -65,7 +65,7 @@ class CarSeeder extends Seeder
                 'transmission' => 'automatic',
                 'features' => ['AC', 'Power Steering', 'Electric Windows', 'Central Lock', 'Premium Audio System', 'Leather Seats', 'Sunroof', 'Reverse Camera', 'Airbags', 'ABS', 'GPS Navigation'],
                 'is_available' => true,
-                'whatsapp_number' => '6281236893055'
+                'whatsapp_number' => '6287778327975'
             ],
             [
                 'brand' => 'Mercedes',
@@ -82,7 +82,7 @@ class CarSeeder extends Seeder
                 'transmission' => 'automatic',
                 'features' => ['AC', 'Power Steering', 'Electric Windows', 'Central Lock', 'Premium Audio System', 'Leather Seats', 'Heated Seats', 'Sunroof', 'Reverse Camera', 'Airbags', 'ABS', 'GPS Navigation', 'Cruise Control', 'Keyless Entry'],
                 'is_available' => true,
-                'whatsapp_number' => '6281236893055'
+                'whatsapp_number' => '6287778327975'
             ],
             [
                 'brand' => 'BMW',
@@ -99,7 +99,7 @@ class CarSeeder extends Seeder
                 'transmission' => 'automatic',
                 'features' => ['AC', 'Power Steering', 'Electric Windows', 'Central Lock', 'Premium Audio System', 'Leather Seats', 'Heated Seats', 'Sunroof', 'Reverse Camera', 'Airbags', 'ABS', 'GPS Navigation', 'Cruise Control', 'Parking Sensors'],
                 'is_available' => true,
-                'whatsapp_number' => '6281236893055'
+                'whatsapp_number' => '6287778327975'
             ],
             [
                 'brand' => 'Mitsubishi',
@@ -116,7 +116,7 @@ class CarSeeder extends Seeder
                 'transmission' => 'manual',
                 'features' => ['AC', 'Power Steering', 'Electric Windows', 'Central Lock', 'Audio System', 'USB Port', 'Airbags', 'ABS'],
                 'is_available' => true,
-                'whatsapp_number' => '6281236893055'
+                'whatsapp_number' => '6287778327975'
             ]
         ];
 

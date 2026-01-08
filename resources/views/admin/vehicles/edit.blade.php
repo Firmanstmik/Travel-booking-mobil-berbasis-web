@@ -84,12 +84,10 @@
                                 <label for="type" class="form-label">Tipe <span class="text-danger">*</span></label>
                                 <select class="form-select @error('type') is-invalid @enderror" id="type" name="type" required>
                                     <option value="">Pilih Tipe</option>
-                                    <option value="sedan" {{ old('type', $vehicle->type) == 'sedan' ? 'selected' : '' }}>Sedan</option>
+                                    <option value="van" {{ old('type', $vehicle->type) == 'van' ? 'selected' : '' }}>VAN</option>
                                     <option value="suv" {{ old('type', $vehicle->type) == 'suv' ? 'selected' : '' }}>SUV</option>
                                     <option value="mpv" {{ old('type', $vehicle->type) == 'mpv' ? 'selected' : '' }}>MPV</option>
-                                    <option value="hatchback" {{ old('type', $vehicle->type) == 'hatchback' ? 'selected' : '' }}>Hatchback</option>
-                                    <option value="pickup" {{ old('type', $vehicle->type) == 'pickup' ? 'selected' : '' }}>Pickup</option>
-                                    <option value="bus" {{ old('type', $vehicle->type) == 'bus' ? 'selected' : '' }}>Bus</option>
+                                    <option value="bus" {{ old('type', $vehicle->type) == 'bus' ? 'selected' : '' }}>BUS</option>
                                 </select>
                                 @error('type')
                                     <div class="invalid-feedback">{{ $message }}</div>

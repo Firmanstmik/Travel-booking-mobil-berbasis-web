@@ -204,13 +204,12 @@ class AdminDashboardController extends Controller
                 ];
             }
 
-            // Booking status distribution (real data from database)
+            // Booking status distribution HARI INI SAJA (real data from database)
+            $today = Carbon::today();
             $bookingStatusData = [
-                'pending' => Booking::where('status', 'pending')->count(),
-                'confirmed' => Booking::where('status', 'confirmed')->count(),
-                'in_progress' => Booking::where('status', 'in_progress')->count(),
-                'completed' => Booking::where('status', 'completed')->count(),
-                'cancelled' => Booking::where('status', 'cancelled')->count(),
+                'pending' => Booking::where('status', 'pending')->whereDate('created_at', $today)->count(),
+                'in_progress' => Booking::where('status', 'in_progress')->whereDate('created_at', $today)->count(),
+                'completed' => Booking::where('status', 'completed')->whereDate('updated_at', $today)->count(),
             ];
 
             // Payment methods from bookings (real data)

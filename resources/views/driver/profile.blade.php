@@ -45,9 +45,57 @@
                     </h5>
                 </div>
                 <div class="card-body">
-                    <form method="POST" action="{{ route('driver.profile.update') }}">
+                    <!-- Profile Photo Display -->
+                    <div class="profile-photo-section mb-4">
+                        <div class="profile-photo-container">
+                            <div class="photo-wrapper">
+                                @if($driver->image ?? false)
+                                    <img src="{{ asset('storage/' . $driver->image) }}" 
+                                         alt="{{ $driver->name }}" 
+                                         class="profile-photo-display"
+                                         id="currentPhoto">
+                                @else
+                                    <div class="profile-photo-placeholder" id="photoPlaceholder">
+                                        {{ substr($driver->name, 0, 2) }}
+                                    </div>
+                                @endif
+                                <label for="photoUpload" class="photo-edit-btn" title="Ubah Foto">
+                                    <i class="fas fa-camera"></i>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="profile-photo-info">
+                            <h4 class="driver-name-display">{{ $driver->name }}</h4>
+                            <p class="driver-role-display">
+                                <i class="fas fa-id-badge me-2"></i>Driver Profesional
+                            </p>
+                            <div class="driver-status-display status-{{ $driver->status }}">
+                                @if($driver->status === 'available')
+                                    <i class="fas fa-check-circle"></i> Siap Ditugaskan
+                                @else
+                                    <i class="fas fa-car-side"></i> Sedang Mengemudi
+                                @endif
+                            </div>
+                            <p class="text-muted small mt-2 mb-0">
+                                <i class="fas fa-camera me-1"></i>
+                                Click icon camera untuk mengubah foto
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <hr class="mb-4">
+                    
+                    <form method="POST" action="{{ route('driver.profile.update') }}" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
+                        
+                        <!-- Hidden File Input -->
+                        <input type="file" 
+                               id="photoUpload" 
+                               name="image" 
+                               accept="image/*" 
+                               style="display: none;"
+                               onchange="previewPhoto(event)">
                         
                         <div class="row">
                             <div class="col-md-6 mb-3">
@@ -224,4 +272,234 @@
         </div>
     </div>
 </div>
+
+<style>
+/* Profile Photo Section */
+.profile-photo-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+    border-radius: 15px;
+    border: 2px solid #e2e8f0;
+}
+
+.profile-photo-container {
+    flex-shrink: 0;
+}
+
+.photo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.profile-photo-display {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.profile-photo-display:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.profile-photo-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    border: 4px solid white;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    text-transform: uppercase;
+}
+
+.photo-edit-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+}
+
+.photo-edit-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+.photo-edit-btn i {
+    font-size: 1rem;
+}
+
+.profile-photo-info {
+    flex: 1;
+}
+
+.driver-name-display {
+    color: #1e293b;
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.driver-role-display {
+    color: #64748b;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+}
+
+.driver-status-display {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.875rem;
+}
+
+.driver-status-display.status-available {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    color: #065f46;
+    border: 1px solid #10b981;
+}
+
+.driver-status-display.status-busy {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+.driver-status-display.status-offline {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: #475569;
+    border: 1px solid #94a3b8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-photo-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .driver-role-display {
+        justify-content: center;
+    }
+    
+    .photo-wrapper {
+        margin: 0 auto;
+    }
+}
+</style>
+
+<script>
+function previewPhoto(event) {
+    const file = event.target.files[0];
+    
+    if (file) {
+        // Validate file size (max 10MB)
+        if (file.size > 10485760) {
+            alert('Ukuran file terlalu besar! Maksimal 10MB.');
+            event.target.value = '';
+            return;
+        }
+        
+        // Validate file type
+        if (!file.type.match('image.*')) {
+            alert('File harus berupa gambar (JPG, PNG, GIF)');
+            event.target.value = '';
+            return;
+        }
+        
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            const photoWrapper = document.querySelector('.photo-wrapper');
+            
+            // Check if there's existing photo or placeholder
+            const existingPhoto = document.getElementById('currentPhoto');
+            const placeholder = document.getElementById('photoPlaceholder');
+            
+            if (existingPhoto) {
+                // Update existing image
+                existingPhoto.src = e.target.result;
+            } else if (placeholder) {
+                // Replace placeholder with new image
+                const newImg = document.createElement('img');
+                newImg.src = e.target.result;
+                newImg.alt = 'Preview';
+                newImg.className = 'profile-photo-display';
+                newImg.id = 'currentPhoto';
+                
+                placeholder.replaceWith(newImg);
+            }
+            
+            // Show notification
+            showPhotoNotification('Foto berhasil dipilih! Klik "Update Profil" untuk menyimpan.');
+        };
+        
+        reader.readAsDataURL(file);
+    }
+}
+
+function showPhotoNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'photo-notification';
+    notification.innerHTML = `
+        <i class="fas fa-check-circle me-2"></i>
+        ${message}
+    `;
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        z-index: 9999;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        animation: slideInRight 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+</script>
+
 @endsection

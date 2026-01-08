@@ -21,9 +21,9 @@
                             <a href="{{ route('admin.bookings.index') }}" class="btn btn-info btn-lg px-4">
                                 <i class="fas fa-calendar-check me-2"></i>Lihat Bookings
                             </a>
-                            <button type="button" class="btn btn-success btn-lg px-4" onclick="exportReviews()">
-                                <i class="fas fa-download me-2"></i>Export Data
-                            </button>
+                            <a href="{{ route('admin.reviews.index') }}" class="btn btn-success btn-lg px-4">
+                                <i class="fas fa-sync me-2"></i>Refresh Data
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -31,15 +31,29 @@
         </div>
     </div>
 
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     <!-- Statistics Cards -->
-    <div class="row mb-4">
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+    <div class="row mb-4 g-3">
+        <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
                             <div class="small fw-bold text-primary text-uppercase mb-1">Total Review</div>
-                            <div class="h4 mb-0 fw-bold text-dark">0</div>
+                            <div class="h4 mb-0 fw-bold text-dark">{{ number_format($stats['total_reviews'] ?? 0) }}</div>
                         </div>
                         <div class="flex-shrink-0">
                             <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
@@ -47,17 +61,21 @@
                             </div>
                         </div>
                     </div>
+                    <div class="mt-3 d-flex gap-2">
+                        <span class="badge bg-success-subtle text-success"><i class="fas fa-check me-1"></i>{{ number_format($stats['approved_reviews'] ?? 0) }} disetujui</span>
+                        <span class="badge bg-warning-subtle text-warning"><i class="fas fa-hourglass-half me-1"></i>{{ number_format($stats['pending_reviews'] ?? 0) }} pending</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+        <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
                             <div class="small fw-bold text-success text-uppercase mb-1">Rating Rata-rata</div>
-                            <div class="h4 mb-0 fw-bold text-dark">0.0</div>
+                            <div class="h4 mb-0 fw-bold text-dark">{{ number_format($stats['average_rating'] ?? 0, 1) }}</div>
                         </div>
                         <div class="flex-shrink-0">
                             <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
@@ -65,17 +83,20 @@
                             </div>
                         </div>
                     </div>
+                    <div class="mt-3 text-muted small">
+                        <i class="fas fa-info-circle me-1"></i>Hanya review dengan status <strong>disetujui</strong> yang dihitung.
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+        <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
                             <div class="small fw-bold text-info text-uppercase mb-1">Review Hari Ini</div>
-                            <div class="h4 mb-0 fw-bold text-dark">0</div>
+                            <div class="h4 mb-0 fw-bold text-dark">{{ number_format($stats['today_reviews'] ?? 0) }}</div>
                         </div>
                         <div class="flex-shrink-0">
                             <div class="bg-info bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
@@ -83,23 +104,29 @@
                             </div>
                         </div>
                     </div>
+                    <div class="mt-3 text-muted small">
+                        <i class="fas fa-star me-1 text-info"></i>{{ number_format($stats['monthly_reviews'] ?? 0) }} review bulan ini
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-xl-3 col-md-6 col-sm-6 mb-3">
+        <div class="col-xl-3 col-md-6 col-sm-6">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center">
                         <div class="flex-grow-1">
-                            <div class="small fw-bold text-warning text-uppercase mb-1">Review Bulan Ini</div>
-                            <div class="h4 mb-0 fw-bold text-dark">0</div>
+                            <div class="small fw-bold text-warning text-uppercase mb-1">Review Ditolak</div>
+                            <div class="h4 mb-0 fw-bold text-dark">{{ number_format($stats['rejected_reviews'] ?? 0) }}</div>
                         </div>
                         <div class="flex-shrink-0">
                             <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
-                                <i class="fas fa-calendar-alt text-warning"></i>
+                                <i class="fas fa-times-circle text-warning"></i>
                             </div>
                         </div>
+                    </div>
+                    <div class="mt-3 text-muted small">
+                        Review ditolak tidak akan ditampilkan ke publik.
                     </div>
                 </div>
             </div>
@@ -116,44 +143,48 @@
                     </h5>
                 </div>
                 <div class="card-body p-4">
-                    <div class="row g-3">
-                        <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark">Filter Rating</label>
-                            <select class="form-select" id="ratingFilter">
-                                <option value="">Semua Rating</option>
-                                <option value="5">5 Bintang</option>
-                                <option value="4">4 Bintang</option>
-                                <option value="3">3 Bintang</option>
-                                <option value="2">2 Bintang</option>
-                                <option value="1">1 Bintang</option>
-                            </select>
+                    <form method="GET" action="{{ route('admin.reviews.index') }}">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark">Filter Rating</label>
+                                <select class="form-select" name="rating">
+                                    <option value="">Semua Rating</option>
+                                    @for($i = 5; $i >= 1; $i--)
+                                        <option value="{{ $i }}" @selected((string)$rating === (string)$i)>{{ $i }} Bintang</option>
+                                    @endfor
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark">Filter Kendaraan</label>
+                                <select class="form-select" name="car_id">
+                                    <option value="">Semua Kendaraan</option>
+                                    @foreach($cars as $car)
+                                        <option value="{{ $car->id }}" @selected((string)$carId === (string)$car->id)">
+                                            {{ $car->brand }} {{ $car->model }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark">Tanggal Mulai</label>
+                                <input type="date" class="form-control" name="start_date" value="{{ $startDate }}">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold text-dark">Tanggal Akhir</label>
+                                <input type="date" class="form-control" name="end_date" value="{{ $endDate }}">
+                            </div>
                         </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark">Filter Kendaraan</label>
-                            <select class="form-select" id="vehicleFilter">
-                                <option value="">Semua Kendaraan</option>
-                                <!-- Vehicle options will be loaded here -->
-                            </select>
+                        <div class="row mt-3">
+                            <div class="col-12 d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search me-1"></i>Terapkan Filter
+                                </button>
+                                <a href="{{ route('admin.reviews.index') }}" class="btn btn-secondary">
+                                    <i class="fas fa-times me-1"></i>Reset Filter
+                                </a>
+                            </div>
                         </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark">Tanggal Mulai</label>
-                            <input type="date" class="form-control" id="startDate">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-bold text-dark">Tanggal Akhir</label>
-                            <input type="date" class="form-control" id="endDate">
-                        </div>
-                    </div>
-                    <div class="row mt-3">
-                        <div class="col-12">
-                            <button type="button" class="btn btn-primary" onclick="applyFilters()">
-                                <i class="fas fa-search me-1"></i>Terapkan Filter
-                            </button>
-                            <button type="button" class="btn btn-secondary ms-2" onclick="clearFilters()">
-                                <i class="fas fa-times me-1"></i>Reset Filter
-                            </button>
-                        </div>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -169,7 +200,7 @@
                             <i class="fas fa-list me-3 text-white"></i>Daftar Review
                         </h5>
                         <div class="text-white">
-                            <small>Total: 0 review</small>
+                            <small>Total: {{ number_format($reviews instanceof \Illuminate\Pagination\LengthAwarePaginator ? $reviews->total() : $reviews->count()) }} review</small>
                         </div>
                     </div>
                 </div>
@@ -190,29 +221,174 @@
                                     <th class="px-4 py-3 text-white fw-bold border-0">
                                         <i class="fas fa-calendar text-white me-2"></i>Tanggal
                                     </th>
-                                    <th class="px-4 py-3 text-white fw-bold border-0">
-                                        <i class="fas fa-cogs text-white me-2"></i>Aksi
+                                    <th class="px-4 py-3 text-white fw-bold border-0 text-center">
+                                        <i class="fas fa-cogs text-white me-2"></i>Status & Aksi
                                     </th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Empty State -->
-                                <tr>
-                                    <td colspan="5" class="text-center py-5">
-                                        <div class="text-muted">
-                                            <i class="fas fa-star fa-3x mb-3 text-muted"></i>
-                                            <h5>Belum ada review</h5>
-                                            <p>Review dari customer akan muncul di sini setelah mereka memberikan rating dan komentar.</p>
-                                        </div>
-                                    </td>
-                                </tr>
+                                @forelse($reviews as $review)
+                                    <tr>
+                                        <td class="px-4 py-3 align-middle">
+                                            <div class="fw-bold text-dark">{{ $review->username ?? optional($review->user)->name ?? 'Guest' }}</div>
+                                            @if(optional($review->user)->email)
+                                                <div class="text-muted small">{{ $review->user->email }}</div>
+                                            @endif
+                                        </td>
+                                        <td class="px-4 py-3 align-middle">
+                                            @if($review->car)
+                                                <div class="fw-bold text-dark">{{ $review->car->brand }} {{ $review->car->model }}</div>
+                                                <div class="text-muted small">ID: {{ $review->car->id }}</div>
+                                            @else
+                                                <span class="text-muted">-</span>
+                                            @endif
+                                        </td>
+                                        <td class="px-4 py-3 align-middle">
+                                            <div class="d-flex align-items-center gap-2 text-warning mb-2">
+                                                @for($i = 1; $i <= 5; $i++)
+                                                    <i class="{{ $i <= $review->rating ? 'fas' : 'far' }} fa-star"></i>
+                                                @endfor
+                                                <span class="text-dark fw-bold">{{ $review->rating }}/5</span>
+                                            </div>
+                                            @if($review->review_text)
+                                                <p class="mb-0 text-muted small">{{ $review->review_text }}</p>
+                                            @else
+                                                <span class="text-muted small fst-italic">Tidak ada komentar.</span>
+                                            @endif
+                                        </td>
+                                        <td class="px-4 py-3 align-middle">
+                                            <div class="fw-semibold text-dark">
+                                                {{ optional($review->review_date ?? $review->created_at)->format('d M Y') }}
+                                            </div>
+                                            <div class="text-muted small">
+                                                {{ optional($review->review_date ?? $review->created_at)->format('H:i') }} WITA
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 align-middle text-center">
+                                            @php
+                                                $status = $review->status ?? 'pending';
+                                                $statusLabel = [
+                                                    'approved' => ['Disetujui', 'success'],
+                                                    'pending' => ['Pending', 'warning'],
+                                                    'rejected' => ['Ditolak', 'danger'],
+                                                ][$status] ?? ['Pending', 'secondary'];
+                                            @endphp
+                                            <span class="badge bg-{{ $statusLabel[1] }}">{{ $statusLabel[0] }}</span>
+                                            <div class="d-flex justify-content-center gap-2 mt-3 flex-wrap">
+                                                @if($status !== 'approved')
+                                                    <form method="POST" action="{{ route('admin.reviews.approve', $review->id) }}">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-sm btn-outline-success" onclick="return confirm('Setujui review ini?')">
+                                                            <i class="fas fa-check me-1"></i>Setujui
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                                @if($status !== 'rejected')
+                                                    <form method="POST" action="{{ route('admin.reviews.reject', $review->id) }}">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-sm btn-outline-warning" onclick="return confirm('Tolak review ini?')">
+                                                            <i class="fas fa-times me-1"></i>Tolak
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                                <form method="POST" action="{{ route('admin.reviews.destroy', $review->id) }}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Hapus review ini secara permanen?')">
+                                                        <i class="fas fa-trash me-1"></i>Hapus
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5">
+                                            <div class="text-muted">
+                                                <i class="fas fa-star fa-3x mb-3 text-muted"></i>
+                                                <h5>Belum ada review</h5>
+                                                <p>Review dari customer akan muncul di sini setelah mereka memberikan rating dan komentar.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforelse
                             </tbody>
                         </table>
                     </div>
                 </div>
+                @if($reviews instanceof \Illuminate\Pagination\LengthAwarePaginator)
+                    <div class="card-footer bg-white py-3">
+                        <div class="d-flex justify-content-between flex-wrap align-items-center">
+                            <div class="text-muted small">
+                                Menampilkan {{ $reviews->firstItem() }} - {{ $reviews->lastItem() }} dari {{ $reviews->total() }} review
+                            </div>
+                            <div>
+                                {{ $reviews->withQueryString()->links() }}
+                            </div>
+                        </div>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
+
+    @if($carReviewStats->isNotEmpty())
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold text-dark">
+                            <i class="fas fa-car me-2 text-primary"></i>Ringkasan Rating per Kendaraan
+                        </h5>
+                        <small class="text-muted">Urut berdasarkan jumlah review terbanyak</small>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-striped mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="px-4 py-3">Kendaraan</th>
+                                        <th class="px-4 py-3 text-center">Total Review</th>
+                                        <th class="px-4 py-3 text-center">Disetujui</th>
+                                        <th class="px-4 py-3 text-center">Pending</th>
+                                        <th class="px-4 py-3 text-center">Ditolak</th>
+                                        <th class="px-4 py-3 text-center">Rating Rata-rata</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($carReviewStats as $summary)
+                                        <tr>
+                                            <td class="px-4 py-3">
+                                                @if($summary->car)
+                                                    <div class="fw-semibold text-dark">{{ $summary->car->brand }} {{ $summary->car->model }}</div>
+                                                    <div class="text-muted small">ID: {{ $summary->car->id }}</div>
+                                                @else
+                                                    <span class="text-muted">Kendaraan tidak tersedia</span>
+                                                @endif
+                                            </td>
+                                            <td class="px-4 py-3 text-center fw-bold">{{ number_format($summary->total_reviews) }}</td>
+                                            <td class="px-4 py-3 text-center">
+                                                <span class="badge bg-success">{{ number_format($summary->approved_reviews) }}</span>
+                                            </td>
+                                            <td class="px-4 py-3 text-center">
+                                                <span class="badge bg-warning text-dark">{{ number_format($summary->pending_reviews) }}</span>
+                                            </td>
+                                            <td class="px-4 py-3 text-center">
+                                                <span class="badge bg-danger">{{ number_format($summary->rejected_reviews) }}</span>
+                                            </td>
+                                            <td class="px-4 py-3 text-center">
+                                                <span class="fw-bold text-primary">{{ number_format((float) $summary->average_rating, 2) }}</span>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
 </div>
 
 <!-- Review Detail Modal -->
@@ -322,74 +498,4 @@
     overflow: hidden;
 }
 </style>
-@endsection
-
-@section('scripts')
-<script>
-// Filter functions
-function applyFilters() {
-    const rating = document.getElementById('ratingFilter').value;
-    const vehicle = document.getElementById('vehicleFilter').value;
-    const startDate = document.getElementById('startDate').value;
-    const endDate = document.getElementById('endDate').value;
-    
-    console.log('Applying filters:', { rating, vehicle, startDate, endDate });
-    // Filter logic will be implemented here
-}
-
-function clearFilters() {
-    document.getElementById('ratingFilter').value = '';
-    document.getElementById('vehicleFilter').value = '';
-    document.getElementById('startDate').value = '';
-    document.getElementById('endDate').value = '';
-    
-    console.log('Filters cleared');
-    // Reload data without filters
-}
-
-// Export function
-function exportReviews() {
-    console.log('Exporting reviews...');
-    // Export logic will be implemented here
-}
-
-// Review detail functions
-function viewReviewDetail(reviewId) {
-    console.log('Viewing review detail:', reviewId);
-    // Load review detail data
-    $('#reviewDetailModal').modal('show');
-}
-
-function deleteReview() {
-    if (confirm('Apakah Anda yakin ingin menghapus review ini?')) {
-        console.log('Deleting review...');
-        // Delete logic will be implemented here
-    }
-}
-
-// Generate star rating display
-function generateStars(rating) {
-    let stars = '';
-    for (let i = 1; i <= 5; i++) {
-        if (i <= rating) {
-            stars += '<i class="fas fa-star text-warning"></i>';
-        } else {
-            stars += '<i class="far fa-star text-muted"></i>';
-        }
-    }
-    return stars;
-}
-
-// Initialize page
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('Review management page loaded');
-    
-    // Set default date range (last 30 days)
-    const today = new Date();
-    const thirtyDaysAgo = new Date(today.getTime() - (30 * 24 * 60 * 60 * 1000));
-    
-    document.getElementById('endDate').value = today.toISOString().split('T')[0];
-    document.getElementById('startDate').value = thirtyDaysAgo.toISOString().split('T')[0];
-});
-</script>
 @endsection

@@ -101,4 +101,27 @@ return [
     'unpaid' => 'Unpaid',
     'unknown' => 'Unknown',
     'not_assigned' => 'Not Assigned',
+
+    // Admin Dashboard (Home)
+    'admin_dashboard' => [
+        'page_title' => 'Admin Dashboard',
+        'subtitle' => 'Travel System Control Center',
+        'timezone_label' => 'Central Indonesia Time',
+        'bookings_today' => 'Bookings Today',
+        'revenue_today' => "Today's Revenue",
+        'revenue_month' => ':month Revenue',
+        'revenue_chart_title' => ':month Revenue',
+        'booking_status_today' => "Today's Booking Status",
+        'revenue_chart_label' => 'Daily Revenue (:month)',
+        'revenue_tooltip' => 'Revenue: Rp :value',
+        'this_month' => 'This Month',
+        'booking_status_labels' => [
+            'pending' => 'Pending',
+            'in_progress' => 'In Progress',
+            'completed' => 'Completed',
+        ],
+        'legend_template' => ':status: :count :unit (:percentage%)',
+        'tooltip_template' => ':status: :count :unit (:percentage%)',
+        'bookings_unit' => 'bookings',
+    ],
 ];

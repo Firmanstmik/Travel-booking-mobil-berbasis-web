@@ -2,6 +2,98 @@
 
 @section('title', 'Management Kendaraan')
 
+@push('styles')
+<style>
+    .filter-card {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%);
+        color: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .filter-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.18), transparent 55%);
+        pointer-events: none;
+    }
+
+    .filter-card .card-header {
+        background: rgba(15, 23, 42, 0.35);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+    }
+
+    .filter-card .card-body {
+        background: rgba(15, 23, 42, 0.82);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+    }
+
+    .filter-card .card-body label,
+    .filter-card .card-body .form-label,
+    .filter-card .card-body .fw-bold,
+    .filter-card .card-body .text-white {
+        color: #f8fafc !important;
+    }
+
+    .filter-card .card-body .text-white-50 {
+        color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .filter-card .form-control,
+    .filter-card .form-select {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        color: #1f2937;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-card .form-control:focus,
+    .filter-card .form-select:focus {
+        border-color: rgba(59, 130, 246, 0.6);
+        box-shadow: 0 15px 30px rgba(59, 130, 246, 0.25);
+        transform: translateY(-1px);
+    }
+
+    .filter-card .input-group-text {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        color: #1f2937;
+    }
+
+    .filter-card .btn-warning {
+        border: none;
+        box-shadow: 0 12px 28px rgba(245, 158, 11, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        color: #1f2937;
+    }
+
+    .filter-card .btn-warning:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 34px rgba(245, 158, 11, 0.45);
+    }
+
+    .filter-card .btn-reset {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #ffffff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    }
+
+    .filter-card .btn-reset:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.35);
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container-fluid">
     <!-- Header -->
@@ -96,8 +188,8 @@
     </div>
 
     <!-- Filter Section -->
-    <div class="card border-0 shadow-lg mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-        <div class="card-header border-0 py-4" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+    <div class="card border-0 shadow-lg mb-4 filter-card">
+        <div class="card-header border-0 py-4">
             <h5 class="mb-0 fw-bold text-white">
                 <i class="fas fa-search me-3 text-warning"></i>Filter & Pencarian Kendaraan
             </h5>
@@ -194,7 +286,7 @@
                         <button type="submit" class="btn btn-warning btn-lg px-4 py-2 shadow-sm" style="border-radius: 8px;">
                             <i class="fas fa-search me-2"></i>Cari Kendaraan
                         </button>
-                        <a href="{{ route('admin.vehicles.index') }}" class="btn btn-outline-light btn-lg px-4 py-2" 
+                        <a href="{{ route('admin.vehicles.index') }}" class="btn btn-reset btn-lg px-4 py-2"
                            title="Reset Filter" style="border-radius: 8px;">
                             <i class="fas fa-refresh me-2"></i>Reset Filter
                         </a>

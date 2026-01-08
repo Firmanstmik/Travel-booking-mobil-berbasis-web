@@ -101,4 +101,27 @@ return [
     'unpaid' => 'Belum Dibayar',
     'unknown' => 'Unknown',
     'not_assigned' => 'Belum ditugaskan',
+
+    // Admin Dashboard (Home)
+    'admin_dashboard' => [
+        'page_title' => 'Dashboard Admin',
+        'subtitle' => 'Pusat Kontrol Sistem Travel',
+        'timezone_label' => 'Waktu Indonesia Tengah',
+        'bookings_today' => 'Booking Hari Ini',
+        'revenue_today' => 'Pendapatan Hari Ini',
+        'revenue_month' => 'Pendapatan :month',
+        'revenue_chart_title' => 'Pendapatan :month',
+        'booking_status_today' => 'Status Booking Hari Ini',
+        'revenue_chart_label' => 'Pendapatan Harian (:month)',
+        'revenue_tooltip' => 'Pendapatan: Rp :value',
+        'this_month' => 'Bulan Ini',
+        'booking_status_labels' => [
+            'pending' => 'Pending',
+            'in_progress' => 'Berlangsung',
+            'completed' => 'Selesai',
+        ],
+        'legend_template' => ':status: :count :unit (:percentage%)',
+        'tooltip_template' => ':status: :count :unit (:percentage%)',
+        'bookings_unit' => 'booking',
+    ],
 ];
