@@ -1,6 +1,29 @@
-# 🚗 Sistem Informasi Travel & Penyewaan Kendaraan (Atlas Transport)
+<div align="center">
+  <img src="public/assets/images/readme/logo.png" alt="Atlas Transport Logo" width="200" />
 
-Aplikasi berbasis web yang komprehensif untuk manajemen bisnis travel dan penyewaan kendaraan. Dibangun menggunakan **Laravel 11**, sistem ini memfasilitasi proses pemesanan kendaraan, manajemen armada, pengaturan supir, hingga pelaporan keuangan secara terintegrasi.
+  # 🚗 Sistem Informasi Travel & Penyewaan Kendaraan (Atlas Transport)
+
+  <p align="center">
+    <b>Platform manajemen bisnis travel dan penyewaan kendaraan yang komprehensif.</b><br>
+    Mengintegrasikan pemesanan, manajemen armada, pengaturan supir, dan pelaporan keuangan.
+  </p>
+
+  <p align="center">
+    <a href="#-fitur-utama">Fitur Utama</a> •
+    <a href="#-teknologi">Teknologi</a> •
+    <a href="#-screenshot">Screenshot</a> •
+    <a href="#-instalasi">Instalasi</a>
+  </p>
+</div>
+
+---
+
+## 📸 Screenshot Aplikasi
+
+<div align="center">
+  <img src="public/assets/images/readme/screenshot.png" alt="Tampilan Aplikasi Atlas Transport" width="100%" style="border-radius: 10px; box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);" />
+  <p><i>Tampilan Beranda Aplikasi Atlas Transport</i></p>
+</div>
 
 ## 🌟 Fitur Utama
 
@@ -25,12 +48,15 @@ Aplikasi berbasis web yang komprehensif untuk manajemen bisnis travel dan penyew
 
 ## 🛠️ Teknologi yang Digunakan
 
-*   **Backend:** Laravel 11, PHP 8.2+
-*   **Database:** MySQL
-*   **Payment Gateway:** Midtrans (Integrasi pembayaran otomatis)
-*   **Real-time Features:** Pusher (Notifikasi & Chat)
-*   **Authentication:** Laravel Sanctum & Spatie Permission
-*   **Frontend:** Blade Templates, Bootstrap/AdminLTE, jQuery
+<div align="center">
+  <img src="https://img.shields.io/badge/Laravel_11-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/PHP_8.2-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/Midtrans-005EB8?style=for-the-badge&logo=credit-card&logoColor=white" alt="Midtrans" />
+  <img src="https://img.shields.io/badge/Pusher-300D4F?style=for-the-badge&logo=pusher&logoColor=white" alt="Pusher" />
+  <img src="https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap" />
+  <img src="https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white" alt="jQuery" />
+</div>
 
 ## ⚙️ Cara Instalasi
 
@@ -62,3 +88,8 @@ Aplikasi berbasis web yang komprehensif untuk manajemen bisnis travel dan penyew
     ```bash
     php artisan serve
     ```
+
+---
+<div align="center">
+  <p>Dikembangkan oleh <b>Firmanstmik</b></p>
+</div>
